@@ -52,10 +52,14 @@ It renders two ways from one implementation, negotiated per host:
 
 `start`, `session-handoff`, and `create-pull-request`.
 
-`start` starts an AppHost through the Aspire CLI: `aspire start` detached, `--isolated` only
-when another checkout runs the same AppHost, `aspire wait` for readiness, and `aspire describe`
-for the front-end URL. The Aspire MCP server answers only on a host without a shell; this
-plugin declares none, so `start` uses one the session already has.
+`start` starts an AppHost through the Aspire CLI:
+
+- `aspire start`, detached, with `--isolated` only when another checkout runs the same AppHost;
+- `aspire wait` for readiness;
+- `aspire describe` for the front-end URL.
+
+The Aspire MCP server answers only on a host without a shell. This plugin declares none, so
+`start` uses one the session already has.
 
 ### Counterparts in copilot-app
 
