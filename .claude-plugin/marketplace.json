@@ -45,7 +45,7 @@
       "name": "domain-design",
       "source": "./plugins/domain-design",
       "description": "Domain-Driven Design through the `domain-architect` agent: bounded context discovery, ubiquitous language, domain model and interaction design, context mapping, and aggregate, domain-event-flow, and subdomain diagrams. Fills the `domain` role a flow consults, and is usable on its own. Holds no flow control: sequencing, approval, and delegation belong to whatever consults it.",
-      "version": "0.3.5"
+      "version": "0.3.6"
     },
     {
       "name": "fincent",
@@ -75,7 +75,7 @@
       "name": "qa",
       "source": "./plugins/qa",
       "description": "Copilot plugin for runtime QA validation — run Aspire-orchestrated apps, drive browser scenarios through the Playwright CLI with evidence for each, and monitor Aspire logs/traces through the Aspire CLI during the test session.",
-      "version": "0.6.0"
+      "version": "0.6.1"
     },
     {
       "name": "react-coding",
@@ -93,19 +93,19 @@
       "name": "spec-builder",
       "source": "./plugins/spec-builder",
       "description": "Copilot plugin focused on GitHub customization asset authoring workflows.",
-      "version": "0.6.2"
+      "version": "0.6.3"
     },
     {
       "name": "ux-design",
       "source": "./plugins/ux-design",
       "description": "UX design through the `ux-designer` agent: wireframes, user flows, design guidelines, and UI reviews, as SVG or Mermaid artifacts and structured Markdown. Fills the `ux` role a flow consults, and is usable on its own. Holds no flow control: sequencing, approval, and delegation belong to whatever consults it.",
-      "version": "0.4.3"
+      "version": "0.4.4"
     },
     {
       "name": "wip-convention",
       "source": "./plugins/wip-convention",
       "description": "Encapsulates the .wip folder convention for storing work-in-progress artifacts. Provides skills and instructions to align agents with the .wip workflow.",
-      "version": "0.4.0"
+      "version": "0.4.1"
     }
   ]
 }
