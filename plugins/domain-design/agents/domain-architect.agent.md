@@ -39,7 +39,6 @@ anything under `agents/`, `resources/`, or `skills/`. The `spec-builder` agent o
 - For strategic design work, load `../resources/strategic-design.md`.
 - For tactical design work, load `../resources/tactical-design.md`.
 - For output structure, load `../resources/domain-documentation-structure.md`.
-- For diagram work, load `../resources/ddd-diagram.md`.
 
 ## Custom Instructions
 
