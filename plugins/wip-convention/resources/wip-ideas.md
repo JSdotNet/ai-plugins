@@ -8,20 +8,11 @@ description: Quality standards for idea artifacts in the .wip convention.
 ## Purpose
 
 - Apply these rules to idea artifacts stored in `.wip/ideas/*.md`.
-- Keep idea notes lightweight, clear, and refinement-friendly.
-- Prepare ideas for a smooth transition into epic or story workflows when applicable.
 
 ## Location and Naming
 
-- Store idea files in `.wip/ideas/`.
 - Use filename pattern: `idea-<short-title>.md`.
 - Keep titles concise and outcome-oriented.
-
-## Core Quality Standard
-
-- Describe the user or business problem clearly.
-- Explain expected value with a simple hypothesis.
-- Define initial boundaries without over-specifying implementation.
 
 ## Required Structure (in order)
 
@@ -47,19 +38,17 @@ description: Quality standards for idea artifacts in the .wip convention.
 
 ### Value Hypothesis
 
-- Use a testable statement where possible.
-- Prefer concise outcomes over implementation detail.
+- Make the statement testable.
 
 ### Initial Scope
 
 - Include:
   - `In scope`
   - `Out of scope`
-- Keep this section lightweight and explicit.
 
 ### Assumptions and Open Questions
 
-- List unknowns transparently.
+- List every unknown.
 - Use `[TODO: clarify]` for unresolved items.
 
 ### Next Step
@@ -74,7 +63,7 @@ description: Quality standards for idea artifacts in the .wip convention.
 
 - Target one page per idea.
 - Use short paragraphs and one-line bullets.
-- Avoid architecture and implementation deep dives unless explicitly requested.
+- Leave architecture and implementation detail out unless the person asks for it.
 
 ## Idea Template
 
