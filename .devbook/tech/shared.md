@@ -6,7 +6,7 @@ rating: adopted
 
 This file records the formats and protocols every layer builds on: what an asset is written in, and how a
 plugin reaches a tool server. The tools recorded here are only the MCP servers this
-repository's own manifests declare and the Aspire and Playwright CLIs the `qa` plugin runs. What a
+repository's own manifests declare and the Aspire and Playwright CLIs its skills run. What a
 specialist targets in a consuming repository is that repository's stack.
 
 ## Markdown
@@ -84,7 +84,8 @@ it, and a skill stops when `aspire --version` does not answer.
 - **Used for** — the `qa` agents start the application under test (`aspire start`) and read
   it: `aspire describe` for health and endpoints, `aspire logs` for console and browser logs,
   `aspire otel logs` and `aspire otel traces`. The `csharp-coding` skills read a running
-  app the same way.
+  app the same way, and the `claude-desktop` `start` skill starts an AppHost with
+  `aspire start`, waits with `aspire wait`, and reads the front-end URL from `aspire describe`.
 - **Why** — the CLI is the route Aspire 17 gives agents with a shell; the skills defer to the
   `aspire` skill `aspire agent init --skills aspire` installs for every other command.
 
@@ -100,7 +101,8 @@ This is the MCP server the Aspire CLI starts with `aspire agent mcp`. The `qa` p
 it in both manifests.
 
 - **Used for** — the fallback for a host without a shell: the `qa` agents read resources,
-  logs, and traces of the application under test through it. Nothing new uses it.
+  logs, and traces of the application under test through it, and the `claude-desktop` `start`
+  skill reads readiness and the URL through one the session already has. Nothing new uses it.
 
 ## Playwright CLI
 

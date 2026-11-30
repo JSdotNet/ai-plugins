@@ -8,7 +8,7 @@ rating: adopted
 > runtime of its own: every plugin is Markdown and JSON loaded by two hosts, plus one MCP
 > server and three canvases. What a specialist targets, such as Aspire, Playwright, Aikido, or
 > Jira, is the consuming repository's stack and is not recorded here. The exceptions are the
-> MCP servers this repository's own manifests declare and the Aspire and Playwright CLIs the `qa` plugin runs.
+> MCP servers this repository's own manifests declare and the Aspire and Playwright CLIs its skills run.
 
 ## Layers
 
