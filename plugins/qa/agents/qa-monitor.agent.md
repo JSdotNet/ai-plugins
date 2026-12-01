@@ -142,5 +142,4 @@ Produce a summary containing:
 
 ## References
 
-- The repository's root instruction file: `AGENTS.md`, or `.github/copilot-instructions.md`
 - [aspire-log-monitor](../skills/aspire-log-monitor/SKILL.md)

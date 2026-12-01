@@ -5,10 +5,6 @@ description: Rules for authoring and maintaining design system and style guide d
 
 # Design Guidelines Instructions
 
-## Purpose
-
-Define the structure, content, and quality standards for project design system and style guide documents.
-
 ## What a Design Guideline Document Must Cover
 
 Every design guideline document must include the following sections. Mark missing sections with `[TODO: define]`.
