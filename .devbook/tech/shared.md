@@ -78,16 +78,16 @@ type: tool
 version: "17"
 ```
 
-`aspire` runs through the shell. The person installs it; the `qa` plugin declares nothing for
-it, and a skill stops when `aspire --version` does not answer.
+`aspire` runs through the shell. The person installs it, and the `qa` plugin declares nothing
+for it. A skill stops when `aspire --version` does not answer.
 
-- **Used for** — the `qa` agents start the application under test (`aspire start`) and read
-  it: `aspire describe` for health and endpoints, `aspire logs` for console and browser logs,
-  `aspire otel logs` and `aspire otel traces`. The `csharp-coding` skills read a running
-  app the same way, and the `claude-desktop` `start` skill starts an AppHost with
+- **Used for** — the `qa` agents start the application under test with `aspire start`. They
+  read it with `aspire describe` for health and endpoints, `aspire logs` for console and
+  browser logs, and `aspire otel logs` and `aspire otel traces`. The `csharp-coding` skills
+  read a running app the same way. The `claude-desktop` `start` skill starts an AppHost with
   `aspire start`, waits with `aspire wait`, and reads the front-end URL from `aspire describe`.
-- **Why** — the CLI is the route Aspire 17 gives agents with a shell; the skills defer to the
-  `aspire` skill `aspire agent init --skills aspire` installs for every other command.
+- **Why** — the CLI is the route Aspire 17 gives agents with a shell. For every other command,
+  the skills defer to the `aspire` skill that `aspire agent init --skills aspire` installs.
 
 ## Aspire MCP server
 
