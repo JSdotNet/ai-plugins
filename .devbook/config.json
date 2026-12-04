@@ -315,7 +315,6 @@
       "pluginVersion": "1.40.0"
     },
     "schedule": {
-      "pluginVersion": "1.26.0",
       "enabled": [
         "devbook-validate",
         "devbook-verify",
@@ -323,13 +322,14 @@
         "prose-check",
         "merge-review",
         "instruction-review",
-        "weekly-update"
-      ],
-      "overrides": {
-        "devbook-validate": {
-          "cron": "0 3 * * 0"
-        }
-      }
+        "weekly-update",
+        "weekly-retro",
+        "devbook-update",
+        "security-review",
+        "issue-sweep",
+        "c4-update",
+        "package-update"
+      ]
     }
   }
 }
