@@ -14,8 +14,7 @@ with `--write`, derives four machine-readable indexes from them:
   cases that point at each part.
 
 Markdown stays canonical; these indexes are **derived output** — never edit
-them by hand. Placement and naming follow
-the `devbook-derived-artifacts` instructions.
+them by hand, and never commit them.
 
 ## Usage
 
@@ -31,7 +30,7 @@ node .devbook/_tools/devbook-meta/demo-template.mjs --check
 # Rewrite every demo's region from the template, after the template changed
 node .devbook/_tools/devbook-meta/demo-template.mjs --refresh
 
-# Refresh the derived indexes: the plugin that owns them runs this, never a session
+# Write the derived indexes, for a reader outside the marketplace; never in a session
 node .devbook/_tools/devbook-meta/build.mjs --write
 
 # One scope only
@@ -67,23 +66,15 @@ the repository has not adopted, and a root-level
 
 ### When to run it
 
-**Not on every edit.** Regenerating the indexes in the same pull request that
-edits a chapter is what makes them conflict on merge: two branches that each
-touch one chapter both rewrite the same JSON, and the only way to resolve it is
-to re-run the generator. So refresh is deliberate and belongs to the plugin that owns
-the committed indexes, which ships a `build/Update-DevbookIndex.ps1` wrapper for a
-refresh on demand and a scheduled workflow that reconciles the default branch, opening
-one pull request when the output drifted and nothing when it did not.
+**Not in a session.** Regenerating the indexes in the same pull request that edits a
+chapter is what makes them conflict on merge: two branches that each touch one chapter both
+rewrite the same JSON, and the only way to resolve it is to re-run the generator. So nothing
+in this marketplace passes `--write` and no index is committed. `--write` and `--print` are
+for a reader outside it that wants the documents.
 
-`.github/workflows/devbook-meta.yml` **fails** on a broken reference or a
-`meta` block that violates the schema — those are errors in the authored
-Markdown and they do not fix themselves — and only **warns** when the committed
-indexes have drifted.
-
-That is safe because a consumer reading these indexes at runtime is required to
-compare each entry's source file against the index it came from and re-read the
-entries that are newer. See `devbook-derived-artifacts.md` for
-both halves of the contract.
+`.github/workflows/devbook-meta.yml` **fails** on a broken reference or a `meta` block that
+violates the schema — those are errors in the authored Markdown and they do not fix
+themselves.
 
 ## Outputs
 
@@ -108,8 +99,8 @@ followed, so a scoped graph stays about its own folder.
 
 | File | Role |
 |---|---|
-| `metadata.mjs` | Parses the `meta` blocks — the single implementation of the schema defined by the `devbook-chapter-metadata` instructions. Loaded by `devbook-derived`'s canvas from the materialized path. |
-| `graph.mjs` | Graph construction, scope discovery, and scope projection. Imported by the CLI and loaded by `devbook-derived`'s canvas from the materialized path, so the check, the written indexes, and the live view are one parser. |
+| `metadata.mjs` | Parses the `meta` blocks — the single implementation of the schema defined by the `devbook-chapter-metadata` instructions. Imported by `graph.mjs`. |
+| `graph.mjs` | Graph construction, scope discovery, and scope projection. Imported by the CLI, so the check and the written indexes are one parser. |
 | `outline.mjs` | Outline generation: root-document resolution (`index: root`, else the `DIRECTORY_CONVENTION` table), numbered ordering, and the per-file lede and diagram count a list view needs. |
 | `naming.mjs` | Derives `naming.json` from the graph `buildGraph` already holds — its nodes and the chapter ledes it keeps beside them — so the register costs no second read of the corpus. |
 | `scenarios-index.mjs` | Derives `scenarios.json` from the register `buildGraph` keeps beside its nodes, which `scenario.mjs`'s pass builds while it checks the pages — so the register costs no second read of the corpus, and `graph.json` keeps its shape. |
@@ -121,8 +112,8 @@ followed, so a scoped graph stays about its own folder.
 | `scenario.mjs` | The journeys' corpus-wide rules. Registers every `##` typed `scenario` in a scenarios file by its address; resolves `actor`, `flags`, and `settings` to an actor, a `feature-flag`, and a `setting` chapter — by repository path, or from the scenarios file's bounded context — and `profile` and every portal `start` or `actor` names against `.devbook/scenarios/profiles.json` when it exists; reports a `scenario:<context>/<scenarios file>#<label>` image naming no scenarios file, or no `shot:` label in it; resolves each `Proved by: <scenarios file>#<part>` from the requirement's folder to a part, refusing one that names a journey, derives the requirement's `e2e:playwright:<spec>#<part>` entry from the spec whose header line `// scenario: <address>` names the journey, reports each part no case names as unclaimed, warns on a journey outside the bounded context holding most of the requirements its parts prove, and lists at `info` each inline Given/When/Then case in a bounded context that already has a journey, as a candidate to move into one. The per-file rules — the anchors unique in a file among them — are `metadata.mjs`'s. The graph build calls `scenarioProblems` once the corpus is read, and keeps the register it returns beside the nodes for `scenarios-index.mjs`. |
 | `demo-template.mjs` | Every demo's managed region against the repository's template at `.devbook/design/demo-template.html`. The region's begin marker carries `sha256:` over the text between the markers, CRLF read as LF, so a region whose text hashes to its own marker is a release of the template as it shipped and no list of past versions is kept. `--check` reports such a region on an earlier version than the template's as stale, a warning, and one whose text matches no version, its own marker's included, as hand-edited, an error. `--refresh` re-stamps the template's marker when an edit left it behind, then rewrites every demo's region from it, in the demo's line endings, leaving the demo's own parts byte for byte. `build.mjs` runs the check. |
 | `paths.mjs` | `resolveInside(root, given)`: resolves a path against the repository root and throws, with code `EOUTSIDE`, when it lands outside it. Every read of a path from an argument, a chapter, a spec header, or a scanned tree goes through it. `../scenarios/parse.mjs` carries the same function. |
-| `c4.mjs` | Reads the arc42 folder's Structurizr DSL workspace — the subset the C4 model decision supports, `!include` of a relative file under the workspace's `c4/` folder included — into elements with hierarchical identifiers — an unnamed element gets `~<slug>`, which no reference can name — relationships, views, deployment environments, and problems. A dynamic step must rest on a relationship, implied from the elements inside its ends or run in reverse as a response. Anything outside the subset is a problem with its file and line, never dropped. `parseWorkspace(text, { include })` reads text; `readWorkspace(path, { root })` reads a file and its includes from disk; `node c4.mjs <workspace.dsl>` prints the reading as JSON. A workspace that does not start with `!identifiers hierarchical` is a problem, though a later one is still honoured. |
-| `c4-graph.mjs` | Puts the C4 model into the graph. When `.devbook/arc42/workspace.dsl` exists it reads it with `c4.mjs`, adds an `element` node per element and a `view` node per view, and `contains` and `relationship` edges between elements. Every `![…](c4:<key>)` outside a fence or code span is an `embeds` edge from its section to the view, and every `c4` and `c4-touches` entry an edge of that name to the element. Errors: every problem the reader reports — an unknown or duplicate identifier, an unresolved include, a dynamic step no relationship backs among them — an element without a one-line description, an embed or field naming nothing the workspace defines, a view embedded more than once, a view embedded in a chapter its kind does not belong to, and a `code` entry that is a file. Warnings: a view no chapter embeds, a `code` folder that does not exist. The graph build calls `c4Graph` once the corpus is read. |
+| `c4.mjs` | Reads the arc42 folder's Structurizr DSL workspace — the subset the C4 model decision supports, `!include` of a relative file under the workspace's `c4/` folder, `!element` reopening a system or container declared before it at the top of the model, and an `image` view on a component whose `mermaid` source is a relative `.mmd` file under `c4/generated/` included — into elements with hierarchical identifiers — an unnamed element gets `~<slug>`, which no reference can name — relationships, views, deployment environments, and problems. A dynamic step must rest on a relationship, implied from the elements inside its ends or run in reverse as a response. Anything outside the subset is a problem with its file and line, never dropped. `parseWorkspace(text, { include, source })` reads text, checking an image view's source path by its shape alone without a `source` resolver; `readWorkspace(path, { root })` reads a file, its includes, and each image view's generated source from disk, attaching the source's text to the view; `node c4.mjs <workspace.dsl>` prints the reading as JSON. A workspace that does not start with `!identifiers hierarchical` is a problem, though a later one is still honoured. |
+| `c4-graph.mjs` | Puts the C4 model into the graph. When `.devbook/arc42/workspace.dsl` exists it reads it with `c4.mjs`, adds an `element` node per element and a `view` node per view, and `contains` and `relationship` edges between elements. Every `![…](c4:<key>)` outside a fence or code span is an `embeds` edge from its section to the view, and every `c4` and `c4-touches` entry an edge of that name to the element. Errors: every problem the reader reports — an unknown or duplicate identifier, an unresolved include, a dynamic step no relationship backs among them — an element without a one-line description, an embed or field naming nothing the workspace defines, a view embedded more than once, a view embedded in a chapter its kind does not belong to — an `image` view only in a building block's `## Structure` — and a `code` entry that is a file. Warnings: a view no chapter embeds, a `code` folder that does not exist. The graph build calls `c4Graph` once the corpus is read. |
 | `units.mjs` | Lists the sync units — an aggregate with what it owns and the rules that name it, a domain service, a feature, a switch, a `user` or `technical` actor, a building block, a design component, one shared-types unit per context — each with its chapters. `--groups` joins units a requirement naming two aggregates and no feature ties together, and sets aside a group past `--max-group-chapters` (default 40); `--json` prints it for a sweep. Which units a sweep levels, and which way, is Backlog's; the tool carries no direction. Orphans — an event naming no raiser, a term with two homes, a requirement naming nothing — are listed beside. The rules are "Sync units" in `devbook-chapter-metadata.md`. Reads the graph and writes nothing. |
 | `*.test.mjs` | Self-contained checks, one per rule that was worth pinning: run one with `node <file>`, all of them with `node --test "*.test.mjs"`. Each prints `PASS`/`FAIL` per case and exits non-zero on the first failure, so no framework is installed to read them. `behaviour-files.test.mjs` covers the `requirements.md` and invariants-subpage types, the subpage naming and placement checks, the three coverage warnings, and the typed `related` pairing; `design-requirements.test.mjs` covers `design/`'s `requirement` type and its `e2e` level; `change-folder.test.mjs` runs a fixture change through the index, `--check`, and `--apply`; `naming.test.mjs` pins the term register's shape and what it counts as a term; `scenarios-index.test.mjs` pins the scenario register's shape over the graph output; `prose-links.test.mjs` covers the prose-link warnings; `demo.test.mjs` covers every demo rule and the fingerprint that folds a demo into its page; `demo-delta.test.mjs` covers a demo delta through `--check`, the fingerprint, and `--apply`, and the `demo-meta` rule. `change-scenarios.test.mjs` covers the corpus-wide scenario rules `--check` runs over the corpus as a change would leave it. `c4-graph.test.mjs` covers the C4 fields, the debt ladder, and every error and warning the graph build reports about the workspace and its embeds. |
 
@@ -131,7 +122,7 @@ This folder is self-contained — copy it into a repository as
 
 ## Output shape: `graph.json`
 
-The required envelope from the derived-index convention, followed by
+The required envelope, followed by
 Cytoscape.js `elements` JSON — consumable directly by Cytoscape and trivially
 mappable to D3, vis.js, or Sigma.
 
@@ -217,17 +208,10 @@ to the kind:
 | `.devbook/domain/order-management/domain.md` | `Domain` | `domain` | `Domain` |
 | `.devbook/domain/order-management/domain.order.md` | `Order` | `domain` | `Order (domain)` |
 | `.devbook/domain/order-management/features.md` | `Order Management` | `features` | `Order Management (features)` |
-| `.devbook/domain/context-map.md` | `Order Platform` | `context-map` | `Order Platform (context-map)` |
-| `.devbook/domain/context-map.md` | `Context Map` | `context-map` | `Context Map` |
 | `.devbook/arc42/01-introduction-and-goals.md` | `01. Introduction and Goals` | none | `01. Introduction and Goals` |
 
 Node `id` is the path and was always unique; the label is for display, and it names
 the context only where the title does.
-
-The two `context-map.md` rows are the recommended shape and the fallback: title
-that file after the system it maps, and reach for the literal `Context Map` only
-when there is no meaningful system name. The suppression branch exists so the
-fallback does not render as `Context Map (context-map)`.
 
 ### Edge types
 
@@ -326,6 +310,7 @@ each expects, without building a command.
 | A field moved to tooling — `status` outside `tech/` and `ai/`, an `approved-*` or `accepted-*` field, `sync`, `issue`, `effort`, `roadmap`, `change` — named with `038-workflow-state-leaves-the-chapter` | error |
 | An `annotation` fence at the top level of a chapter, open or resolved — retired with contract 38 and named with `038-workflow-state-leaves-the-chapter` | error |
 | `status` on a `tech/` or `ai/` block, renamed `rating` in contract 38 | error |
+| A `context-map` file, a `bounded-context` chapter, or a `deployment` field — retired with contract 39 and named with `039-context-map-joins-c4` | error |
 | A `tech/` or `ai/` block without `rating`, or with one outside `candidate`, `trial`, `adopted`, `hold`, `retired` | error |
 | `ai/` `stage` entry outside the delivery path's seven — `decide`, `specify`, `code`, `verify`, `integrate`, `release`, `operate` | error |
 | `ai/` `layer` entry outside `thread`, `upkeep`, `harness` | error |
@@ -404,9 +389,6 @@ sorting filenames.
   "sources": [".devbook/domain"],
   "problems": [],
   "entries": [
-    { "type": "file", "name": "context-map.md", "path": ".devbook/domain/context-map.md",
-      "title": "Shop", "kind": "context-map",
-      "summary": "How the shop's bounded contexts relate.", "root": true },
     { "type": "directory", "name": "ordering", "path": ".devbook/domain/ordering",
       "title": "Ordering",
       "children": [
@@ -659,12 +641,3 @@ Run state is not here: a run is a file in the journey's run folder, written by t
 suite, and a reader compares its signature with the journey's. A folder with no
 journey writes `{ "scenarios": [], "problems": [] }`, so every `_meta/` holds the
 same four files.
-
-## Viewing
-
-The **Reference graph** canvas is `devbook-derived`'s `devbook-graph` extension. It loads
-`graph.mjs`, `outline.mjs`, and `metadata.mjs` from `.devbook/_tools/devbook-meta/` at
-runtime, rebuilds from disk on open, and adds one canvas-only key to its `/api/graph`
-response, `testCommands`, mapping each `tests` entry to its resolved argv. That key is
-deliberately absent from the committed `graph.json`: a command depends on the tooling
-version, not on the Markdown.
