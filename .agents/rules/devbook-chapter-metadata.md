@@ -38,7 +38,7 @@ already treat as an addressable unit:
 - `.devbook/ai/<nn>-<part>.md` and `.devbook/ai/concepts.md` — each `## <Chapter Name>`
   chapter (one graph node per chapter).
 
-- `domain/` `context-map.md`, `model.md`, its split files,
+- `domain/` `model.md`, its split files,
   `dependencies.md`, and any additional page a context carries, `tech/`
   `technology-graph.md`, and `ai/` `adoption-map.md` are strategic/structural
   artifacts; their `##` sections do **not** carry per-chapter metadata blocks,
@@ -123,7 +123,7 @@ In addition to per-chapter blocks, every file in `domain/`, `arc42/`,
 `tech/`, `design/`, and `ai/` carries one file-level metadata block
 describing the document as a whole. This gives the tooling a
 relations rollup for the file itself, distinct from any individual chapter
-inside it — useful for files such as `domain/` `context-map.md`, `model.md`,
+inside it — useful for files such as `domain/` `model.md`
 and `dependencies.md`, whose `##` sections don't carry their own per-chapter
 blocks.
 
@@ -148,9 +148,8 @@ optional; `rating` required in `tech/` and `ai/`, exactly as above) and the
 same omit-when-empty rule. A file-level `rating` rates the document as a whole
 and is set independently of its chapters' ratings. Folder-specific fields defined for chapters
 (`depends-on`, `aliases`, `feature-flag`, `setting`, `role`, `key`, `default`,
-`scope`, `deployment`, `version`, `alternatives`, and `ai/`'s `stage`, `substage`, `layer`, `feeds`, and `evidence`) are chapter-scoped and are not used at file level — a file's
-overall relationships are expressed through `related` only. The one exception is
-`deployment` on a domain `context.md`, which is the bounded context itself.
+`scope`, `version`, `alternatives`, and `ai/`'s `stage`, `substage`, `layer`, `feeds`, and `evidence`) are chapter-scoped and are not used at file level — a file's
+overall relationships are expressed through `related` only.
 
 In `arc42/`, the file's top-level chapter heading (e.g. `# 01. Introduction
 and Goals`) already carries a chapter metadata block as described above; for
@@ -243,7 +242,7 @@ error. A delta may name a chapter its own change adds, by the path it lands at.
 
   | Folder | Chapter values | File values |
   |---|---|---|
-  | `domain/` | `bounded-context`, `aggregate`, `entity`, `value-object`, `enum`, `shared-value-objects`, `shared-enums`, `ubiquitous-language`, `domain-service`, `domain-event`, `feature`, `sub-feature`, `requirements`, `requirement`, `invariants`, `invariant`, `scenario`, `feature-flag`, `setting`, `user`, `organisation`, `technical`, `term` | `context-map`, `context`, `domain`, `actors`, `features`, `skills`, `requirements`, `invariants`, `scenarios`, `model`, `dependencies`, or an additional page's own filename |
+  | `domain/` | `aggregate`, `entity`, `value-object`, `enum`, `shared-value-objects`, `shared-enums`, `ubiquitous-language`, `domain-service`, `domain-event`, `feature`, `sub-feature`, `requirements`, `requirement`, `invariants`, `invariant`, `scenario`, `feature-flag`, `setting`, `user`, `organisation`, `technical`, `term` | `context`, `domain`, `actors`, `features`, `skills`, `requirements`, `invariants`, `scenarios`, `model`, `dependencies`, or an additional page's own filename |
   | `tech/` | `language`, `runtime`, `framework`, `library`, `package`, `tool`, `service`, `platform`, `protocol`, `format`, `plugin`, `skill`, `agent` | none |
   | `ai/` | `practice`, `agent`, `skill`, `plugin`, `mcp-server`, `hook`, `workflow`, `model`, `concept`, `guardrail` | `adoption-map`, `stage`, `concepts` |
   | `design/` | `requirement` | none |
@@ -353,6 +352,20 @@ error. A delta may name a chapter its own change adds, by the path it lands at.
   it plays is the host's — spec-manager, Backlog — through devbook's
   `devbook.demo.address@1` contract; how it looks is the repository's demo
   template's. Omit the field when no playthrough walks the feature.
+- **rule** (optional, `domain/` `type: invariant` chapters only) — the id of
+  the code rule that enforces the invariant, one string
+  `<context>.<aggregate>.<rule>`, each segment lowercase kebab-case:
+
+  ```text
+  rule: work.task.status-lifecycle
+  ```
+
+  The id is the key the chapter, the rule in code, and its proving test share,
+  so drift between them is checkable from either end; it names code, not a
+  chapter, so it draws no edge. The check reports a malformed id, and the
+  field on any other chapter or a file-level block. Omit it while no named
+  rule enforces the invariant. The design is
+  <https://claude.ai/code/artifact/17fc2ee9-975e-4f32-93c1-289efc16b324>.
 - **number** (optional, **file-level blocks only**) — this document's number
   within its directory, as a single non-negative integer: arc42 chapter 9,
   TDR 2. A numbered filename (`09-architecture-decisions.md`,
@@ -412,8 +425,8 @@ its directory. A chapter's position is already its position in the document.
 
 Folder-specific fields (e.g. `depends-on` on feature/tech/ai chapters,
 `feature-flag` and `setting` on domain feature chapters, `key`/`default`/`scope`
-on domain switch chapters, `role` on domain actor chapters, `deployment` on
-domain `bounded-context` chapters and on a domain `context.md`,
+on domain switch chapters, `role` on domain actor chapters, `rule` on domain
+invariant chapters,
 `version`/`alternatives` on tech chapters, `stage`, `substage`, `layer`, `feeds`, and
 `evidence` on ai chapters and never on an ai file) are
 documented in that folder's
@@ -619,6 +632,7 @@ rule rather than the suite:
 
 \`\`\`meta
 type: invariant
+rule: ordering.order.confirm-once
 tests: unit:dotnet:Ordering.Domain.Tests.OrderTests.CannotConfirmAnAlreadyConfirmedOrder
 \`\`\`
 ```
@@ -762,7 +776,7 @@ Per directory, `_meta/index.json` is generated like this:
 
    | Directory | Root document by convention |
    |---|---|
-   | `domain/` | `context-map.md` |
+   | `domain/` | none — its bounded contexts sort by name |
    | `.devbook/domain/<context>/` | `context.md` |
    | `tech/` | `technology-graph.md` |
    | `design/` | `README.md` |
@@ -814,10 +828,10 @@ The convention's own part of this lives in the `DIRECTORY_CONVENTION` table in
 ## Derived metadata index
 
 These metadata blocks are checked by `.devbook/_tools/devbook-meta/build.mjs`,
-which builds the reference graph and the reading outline to do it. A layered
-plugin may ask the same tool to write them, with `--write`, as derived indexes —
-one set per devbook folder plus a repository-wide rollup, placed per that
-plugin's own rule for `_meta/`:
+which builds the reference graph and the reading outline to do it. A reader
+outside the repository's tools may ask the same tool to write them, with
+`--write`, as derived indexes — one set per devbook folder plus a
+repository-wide rollup:
 
 ```text
 .devbook/_meta/graph.json          # reference graph, all adopted folders
@@ -838,8 +852,7 @@ Run the check whenever a chapter or file is added, renamed, or re-linked:
 node .devbook/_tools/devbook-meta/build.mjs --check
 ```
 
-The indexes are derived output — never edited by hand, and never regenerated in a
-session: where a repository commits them, the layered plugin's own refresh path writes
-them. CI (`.github/workflows/devbook-meta.yml`) fails when a reference does not resolve;
-whether a committed index has drifted is that plugin's question and never a failure. See
+The indexes are derived output — never edited by hand, never written in a session,
+and never committed. CI (`.github/workflows/devbook-meta.yml`) fails when a reference
+does not resolve. See
 the devbook-meta tooling README (`.devbook/_tools/devbook-meta/README.md`) for the output shape.

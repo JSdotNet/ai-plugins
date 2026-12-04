@@ -5,8 +5,8 @@
 // Cytoscape.js `elements` JSON, which most graph libraries consume natively or
 // map from trivially.
 //
-// Consumed by the `build.mjs` CLI and by the devbook-graph canvas, so
-// the CLI output and the live view can never disagree.
+// Consumed by the `build.mjs` CLI and by any viewer that imports it, so
+// the CLI output and a live view can never disagree.
 
 import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
@@ -25,6 +25,7 @@ import {
     isUnitRoot,
     parseFeed,
     RATING_FIELD,
+    RULE_FIELD,
     DEVBOOK_FOLDER_NAMES,
     DEVBOOK_ROOT,
     CHANGES_ROOT,
@@ -308,7 +309,27 @@ export { DEVBOOK_FOLDER_NAMES, DEVBOOK_ROOT, CHANGES_ROOT };
 // comment thread in that tool, a fence left in a chapter is an error the same
 // migration deletes, a node carries no `openNotes`, and `annotations.json` is
 // no longer written.
-export const CONTRACT_VERSION = 38;
+//
+// 39 drops `domain/`'s context map for the C4 workspace. `context-map.md`,
+// its `bounded-context` sections, and the `deployment` field are retired: a
+// context's relationships and how it ships are elements and relationships of
+// `.devbook/arc42/workspace.dsl`, the DDD pattern in a relationship's
+// description and the subdomain class in a tag, and each `context.md` names its
+// element in `c4`. A `context-map` file, a `bounded-context` chapter, and a
+// `deployment` field are errors naming `039-context-map-joins-c4`, which moves
+// them, and the pairing check between the map and `context.md` is gone.
+//
+// 40 changes no chapter: devbook ships no C4 generator, and each generated
+// level is a repository procedure — `c4-containers`, `c4-components`,
+// `c4-code` — in `procedures.adopted`. `040-c4-procedures` writes the recipe
+// and adopts the procedure for every level a repository already generated.
+//
+// 41 lets a `type: invariant` chapter name the code rule that enforces it in
+// `rule`, one id `<context>.<aggregate>.<rule>`, carried on the node. The
+// field is reported on any other chapter and on a file-level block. An added
+// field with a safe default: a corpus written under 40 validates unchanged and
+// no migration is owed.
+export const CONTRACT_VERSION = 41;
 
 // The oldest contract a reconcile still carries forward. A migration lives
 // for the major version it ships in: a major release raises this to the
@@ -424,7 +445,6 @@ const ATTRIBUTE_FIELDS = [
     "key",
     "default",
     "scope",
-    "deployment",
     "date",
     // `.ai`: how much the chapter's rating rests on.
     "evidence",
@@ -432,6 +452,8 @@ const ATTRIBUTE_FIELDS = [
     "category",
     // What a debt record costs while it stands, on its top-level block.
     "severity",
+    // The code rule an invariant names, by id: no chapter, so no edge.
+    RULE_FIELD,
 ];
 
 // Non-reference fields whose authored form may be a scalar or a bracket list,
@@ -545,7 +567,7 @@ function chapterLede(lines, headingLine) {
  * A `domain/` file is titled by what it holds, so a split file's title is its
  * chapter's name and an older file's may still be the context's. The file's
  * `type` says which kind of page it is, and is left off when the title already
- * says it ("Domain" + `domain`, "Context Map" + `context-map`).
+ * says it ("Domain" + `domain`).
  */
 function composeFileLabel(title, type) {
     if (!type || slugify(title) === type) return title;
@@ -938,27 +960,6 @@ export async function buildGraph(repoRoot, folders = null) {
         }
     }
 
-    // How a context ships is stated twice — on the map, by its
-    // `bounded-context` chapter, and by the context itself, on its
-    // `context.md` — so a reader of either sees it without opening the other.
-    // The pair is the chapter and the `context` file its `related` names, and
-    // the two have to agree: a context written as `module` on the map and
-    // `service` in its own folder has no answer at all.
-    for (const node of nodes.values()) {
-        if (node.type !== "chapter" || node.kind !== "bounded-context") continue;
-        for (const ref of asList(node.related)) {
-            const context = nodes.get(ref);
-            if (context?.type !== "file" || context.kind !== "context") continue;
-            if ((node.deployment ?? null) === (context.deployment ?? null)) continue;
-            const state = (value) => (value == null ? "no `deployment`" : `\`deployment: ${value}\``);
-            problems.push({
-                severity: "error",
-                path: node.path,
-                message: `${node.id} states ${state(node.deployment)} but ${context.id} states ${state(context.deployment)} — how a context ships is written the same on its \`bounded-context\` chapter and its \`context.md\`, or on neither.`,
-            });
-        }
-    }
-
     // A domain event belongs to the aggregate root or domain service that
     // raises it, and `related` is the only place that says which: the Trigger
     // names the raiser in prose, which no tool groups by. Without it the event
@@ -1148,7 +1149,7 @@ export function projectScope(graph, scope) {
 
 /**
  * Build the serializable index document for one scope, following the
- * derived-artifacts convention.
+ * `_meta/` layout.
  *
  * Pass a pre-built graph to project several scopes without re-reading disk.
  * `folders` is the set of devbook folders this repository actually adopts,
