@@ -5,10 +5,6 @@ description: Core Domain-Driven Design principles and ubiquitous language enforc
 
 # DDD Global Instructions
 
-## Purpose
-
-Define shared Domain-Driven Design principles that apply to all domain design work in this plugin.
-
 ## Core Principles
 
 1. **Domain first.** Business domain concepts drive all design decisions. Technology choices follow domain boundaries, not the other way around.
