@@ -10,8 +10,8 @@ description: Guidelines for bounded context identification, context mapping, and
 Use these heuristics to identify bounded context boundaries:
 
 1. **Language boundary.** When the same word means different things to different groups, a context boundary likely exists between them.
-2. **Business capability boundary.** Each bounded context should align with a distinct business capability or subdomain.
-3. **Team boundary.** Contexts should be ownable by a single team. If two teams need to change the same model independently, split the context.
+2. **Business capability boundary.** Each bounded context aligns with a distinct business capability or subdomain.
+3. **Team boundary.** A single team owns each context. If two teams need to change the same model independently, split the context.
 4. **Data consistency boundary.** Data that must be immediately consistent belongs in the same context. Data that can be eventually consistent may span contexts.
 5. **Change frequency boundary.** Parts of the domain that change at different rates are candidates for separate contexts.
 
