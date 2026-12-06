@@ -7,12 +7,6 @@ paths:
 
 # Skill Invocation Instructions
 
-## Purpose
-
-- Decide, for every skill in `plugins/*/skills/`, whether the model may invoke it or only the user may.
-- Keep the always-loaded description budget spent on skills the model can actually use.
-- Define the `to-spec-` / `from-spec-` naming convention for skills that convert between a specification and code.
-
 ## The Two Invocation Modes
 
 Every skill is one of two things. The choice is a trade between two costs.
