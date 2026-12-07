@@ -316,7 +316,7 @@
       }
     },
     "delivery": {
-      "pluginVersion": "1.40.0"
+      "pluginVersion": "1.41.0"
     },
     "schedule": {
       "enabled": [
