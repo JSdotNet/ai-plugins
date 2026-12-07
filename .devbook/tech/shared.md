@@ -128,6 +128,6 @@ depends-on: [".devbook/tech/shared.md#mcp", ".devbook/tech/tooling.md#nodejs"]
 ```
 
 `@playwright/mcp` is the server the `qa` plugin declared until 0.5.0. The Playwright CLI replaced it:
-[Browser Automation](../arc42/adr/browser-automation.md).
+[Browser Automation](../arc42/adr/0004-browser-automation.md).
 
 - **Used for** — nothing; kept for history.

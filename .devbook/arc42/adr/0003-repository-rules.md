@@ -32,7 +32,7 @@ Copilot. `AGENTS.md` is the root. `CLAUDE.md` imports it, and
 - **One rule body per host.** This mirrored the Copilot instructions into `.claude/rules`,
   which gave every rule two copies that drifted independently.
 - **A plugin-level `instructions/` folder.** Neither host applies a glob from inside a
-  plugin. See [plugin-contracts.md](plugin-contracts.md).
+  plugin. See [0002-plugin-contracts.md](0002-plugin-contracts.md).
 - **A 200-line `.github/copilot/copilot-instructions.md`.** Only Copilot read it, and it
   mixed standing rules with path-scoped ones.
 

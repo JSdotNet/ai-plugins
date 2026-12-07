@@ -1,7 +1,7 @@
 # 08. Crosscutting Concepts
 
 ```meta
-related: [".devbook/tech/hosts.md", ".devbook/arc42/adr/manifests.md"]
+related: [".devbook/tech/hosts.md", ".devbook/arc42/adr/0006-manifests.md"]
 ```
 
 Each concept below is checked by `node tools/check-assets.mjs`, which reports, exits non-zero
@@ -10,7 +10,7 @@ on any error, and writes nothing. `check-assets.yml` runs it on every pull reque
 ## One File, Two Hosts
 
 ```meta
-related: [".devbook/arc42/adr/manifests.md", ".devbook/arc42/adr/model-pins.md", ".devbook/tech/hosts.md#claude-code-plugin-api", ".devbook/tech/hosts.md#copilot-cli-plugin-api"]
+related: [".devbook/arc42/adr/0006-manifests.md", ".devbook/arc42/adr/0001-model-pins.md", ".devbook/tech/hosts.md#claude-code-plugin-api", ".devbook/tech/hosts.md#copilot-cli-plugin-api"]
 ```
 
 There is one copy of every agent, skill, and contract, and no parallel Claude tree. It works
@@ -36,7 +36,7 @@ An agent's frontmatter resolves per host:
 | `tools` | ignores unavailable ids | ignores unresolved names while one resolves | one union list — [Tool Map](#tool-map) |
 | `agents` | delegation whitelist | ignored | kept, with `Agent(...)` in `tools` |
 | `handoffs` | delegation buttons | ignored | kept; every target is also named in the body |
-| `model` | Copilot ids | Claude aliases only | omitted — [the model-pins decision](adr/model-pins.md) |
+| `model` | Copilot ids | Claude aliases only | omitted — [the model-pins decision](adr/0001-model-pins.md) |
 
 The Claude manifest treats its keys three ways:
 
@@ -55,7 +55,7 @@ Differences that remain:
   handoff targets.
 - **`AskUserQuestion` is foreground-only**: an agent run in the background cannot prompt.
 - **No host applies a glob from inside a plugin**, which is why a plugin ships contracts and
-  no `instructions/` — [the plugin-contracts decision](adr/plugin-contracts.md).
+  no `instructions/` — [the plugin-contracts decision](adr/0002-plugin-contracts.md).
 
 ### Host-only Plugins
 
@@ -71,7 +71,7 @@ is a guard saying so. The blocks are in [chapter 5](05-building-block-view.md#ho
 ## Tool Map
 
 ```meta
-related: [".devbook/arc42/tdr/2-tool-ids-in-prose-unchecked.md"]
+related: [".devbook/arc42/tdr/0002-tool-ids-in-prose-unchecked.md"]
 ```
 
 An agent's `tools` is one list, which each host filters to what it knows:
@@ -112,12 +112,12 @@ prose. The checker fails when an agent names a server its plugin's Claude manife
 declare.
 
 Session-spawning and delegation ids map to `Agent` and `SendMessage`, and the checker fails a
-specialist that carries one. See [the flow-control decision](adr/flow-control.md).
+specialist that carries one. See [the flow-control decision](adr/0005-flow-control.md).
 
 ## Rule Layering
 
 ```meta
-related: [".devbook/arc42/adr/repository-rules.md", ".devbook/arc42/adr/plugin-contracts.md"]
+related: [".devbook/arc42/adr/0003-repository-rules.md", ".devbook/arc42/adr/0002-plugin-contracts.md"]
 ```
 
 Text reaches a session through exactly one of four layers, by who it serves and when it must
@@ -146,7 +146,7 @@ The convention is `.agents/rules/README.md`.
 ## Version Agreement
 
 ```meta
-related: [".devbook/arc42/adr/manifests.md"]
+related: [".devbook/arc42/adr/0006-manifests.md"]
 ```
 
 A plugin's version is written in four places, and all four must agree: both manifests, the

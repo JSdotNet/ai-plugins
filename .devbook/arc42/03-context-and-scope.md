@@ -1,7 +1,7 @@
 # 03. Context and Scope
 
 ```meta
-related: [".devbook/tech/hosts.md", ".devbook/tech/tooling.md", ".devbook/arc42/adr/flow-control.md"]
+related: [".devbook/tech/hosts.md", ".devbook/tech/tooling.md", ".devbook/arc42/adr/0005-flow-control.md"]
 ```
 
 ![System context](c4:context)
@@ -46,4 +46,4 @@ Backlog.
 draft once every other check on its head commit is green.
 
 The flow control that used to ship here moved to the engine on 2026-09-14, when the engine and devbook
-lived in `JSdotNet/ai-agent-stack`. See [the flow-control decision](adr/flow-control.md).
+lived in `JSdotNet/ai-agent-stack`. See [the flow-control decision](adr/0005-flow-control.md).

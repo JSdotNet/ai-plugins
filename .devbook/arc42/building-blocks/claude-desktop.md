@@ -109,7 +109,7 @@ two plugins' stage names and dashboard contract in step.
 not lose its runs.
 
 `render.mjs`, `report.mjs`, `store.mjs`, and `insight.mjs` began as copies of `copilot-app`'s.
-They are not kept in step: [TDR 3](../tdr/3-dashboard-code-copied.md).
+They are not kept in step: [TDR 3](../tdr/0003-dashboard-code-copied.md).
 
 ## Dependencies
 

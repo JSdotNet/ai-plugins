@@ -39,7 +39,7 @@ from another plugin. That made copying the quickest way to ship.
   differences only in a marked host section.
 - **One source, copied at build:** keep the modules in one place and copy them into each
   plugin before packing. This brings back a generator for these files, against
-  [the manifests decision](../adr/manifests.md).
+  [the manifests decision](../adr/0006-manifests.md).
 - **Accept divergence:** state that the two dashboards are independent, and stop calling
   them shared.
 
