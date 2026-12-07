@@ -2,6 +2,7 @@
 
 ```meta
 date: 2026-09-14
+severity: medium
 related: [".devbook/arc42/01-introduction-and-goals.md#quality-goals"]
 ```
 

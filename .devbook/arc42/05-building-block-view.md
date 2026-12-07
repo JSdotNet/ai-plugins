@@ -1,7 +1,7 @@
 # 05. Building Block View
 
 ```meta
-related: [".devbook/arc42/building-blocks/README.md", ".devbook/arc42/adr/flow-control.md"]
+related: [".devbook/arc42/building-blocks/README.md", ".devbook/arc42/adr/0005-flow-control.md"]
 ```
 
 ![Plugins by kind](c4:plugins)
@@ -27,7 +27,7 @@ read more often than its row has its own whitebox under
 ## Specialists
 
 ```meta
-related: [".devbook/arc42/adr/flow-control.md"]
+related: [".devbook/arc42/adr/0005-flow-control.md"]
 ```
 
 | Block | Responsibility | Exposes |
@@ -57,7 +57,7 @@ related: [".devbook/arc42/adr/flow-control.md"]
 ## Host Plugins
 
 ```meta
-related: [".devbook/arc42/tdr/3-dashboard-code-copied.md"]
+related: [".devbook/arc42/tdr/0003-dashboard-code-copied.md"]
 ```
 
 | Block | Manifest | Responsibility | Exposes |
@@ -74,7 +74,7 @@ related: [".devbook/arc42/tdr/3-dashboard-code-copied.md"]
 - **Account bar:** a bar above the prompt with the signed-in account and the weekly usage limit.
 
 `claude-desktop` and `copilot-app` carry the same run model on different transports. Their
-shared modules are copied rather than shared: [TDR 3](tdr/3-dashboard-code-copied.md).
+shared modules are copied rather than shared: [TDR 3](tdr/0003-dashboard-code-copied.md).
 
 ## Convention and Project
 

@@ -2,6 +2,7 @@
 
 ```meta
 date: 2026-09-14
+severity: low
 related: [".devbook/arc42/08-crosscutting-concepts.md#tool-map"]
 ```
 

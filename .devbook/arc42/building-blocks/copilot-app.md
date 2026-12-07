@@ -88,7 +88,7 @@ branch, and reports the sessions it left untouched on conflict.
 `store.mjs` writes under the Copilot home when the session has no workspace.
 
 The three extensions share no code. `claude-desktop`'s `render.mjs`, `report.mjs`, `store.mjs`,
-and `insight.mjs` began as copies of the dashboard's: [TDR 3](../tdr/3-dashboard-code-copied.md).
+and `insight.mjs` began as copies of the dashboard's: [TDR 3](../tdr/0003-dashboard-code-copied.md).
 
 ## Dependencies
 

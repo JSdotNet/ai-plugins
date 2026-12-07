@@ -3,7 +3,7 @@
 ```meta
 c4: [marketplace.specBuilder]
 code: [plugins/spec-builder]
-related: [".devbook/arc42/05-building-block-view.md#specialists", ".devbook/arc42/08-crosscutting-concepts.md#one-file-two-hosts", ".devbook/arc42/08-crosscutting-concepts.md#rule-layering", ".devbook/arc42/adr/plugin-contracts.md"]
+related: [".devbook/arc42/05-building-block-view.md#specialists", ".devbook/arc42/08-crosscutting-concepts.md#one-file-two-hosts", ".devbook/arc42/08-crosscutting-concepts.md#rule-layering", ".devbook/arc42/adr/0002-plugin-contracts.md"]
 ```
 
 `spec-builder` is the authoring specialist, and the block every other block is written against.
@@ -103,4 +103,4 @@ directly.
 | `.agents/rules/skill-invocation.md` | Names the `create-*` skills as agent-dispatched, so none may be marked user-invoked |
 
 Neither host auto-applies a contract from inside a plugin, so every dependency on this block
-is a path reference. See [plugin contracts](../adr/plugin-contracts.md).
+is a path reference. See [plugin contracts](../adr/0002-plugin-contracts.md).

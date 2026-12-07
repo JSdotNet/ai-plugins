@@ -3,7 +3,7 @@
 ```meta
 c4: [marketplace.qa]
 code: [plugins/qa]
-related: [".devbook/arc42/05-building-block-view.md#specialists", ".devbook/tech/shared.md#aspire-cli", ".devbook/tech/shared.md#aspire-mcp-server", ".devbook/tech/shared.md#playwright-cli", ".devbook/arc42/adr/flow-control.md", ".devbook/arc42/adr/browser-automation.md"]
+related: [".devbook/arc42/05-building-block-view.md#specialists", ".devbook/tech/shared.md#aspire-cli", ".devbook/tech/shared.md#aspire-mcp-server", ".devbook/tech/shared.md#playwright-cli", ".devbook/arc42/adr/0005-flow-control.md", ".devbook/arc42/adr/0004-browser-automation.md"]
 ```
 
 `qa` is the runtime validation specialist, and the exemplar for the specialists. It shows the
@@ -88,7 +88,7 @@ The skills and agents read two `resources/` contracts by path:
   agents grant it in the plugin-namespaced and the bare spelling. See
   [Tool Map](../08-crosscutting-concepts.md#tool-map).
 - **Playwright CLI:** The person installs it. A skill checks `playwright-cli --version` first
-  and stops when it does not answer. See [Browser Automation](../adr/browser-automation.md).
+  and stops when it does not answer. See [Browser Automation](../adr/0004-browser-automation.md).
 
 ### Hooks
 
