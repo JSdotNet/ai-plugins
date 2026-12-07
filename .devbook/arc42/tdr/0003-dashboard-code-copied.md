@@ -2,6 +2,7 @@
 
 ```meta
 date: 2026-09-26
+severity: medium
 related: [".devbook/arc42/05-building-block-view.md#host-plugins"]
 ```
 
