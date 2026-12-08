@@ -5,13 +5,9 @@ description: Guidelines for aggregate design, entity and value object modelling,
 
 # Tactical Design Instructions
 
-## Purpose
-
-Guide tactical domain model design within a bounded context.
-
 ## Aggregate Design Rules
 
-1. **One aggregate, one transaction.** Each business operation should modify exactly one aggregate per transaction.
+1. **One aggregate, one transaction.** Each business operation modifies exactly one aggregate per transaction.
 2. **Reference by identity.** Aggregates reference other aggregates by ID only, never by direct object reference.
 3. **Protect invariants through the root.** All state changes must go through the aggregate root. External code must never modify internal entities or collections directly.
 4. **Keep aggregates small.** Include only the entities and value objects that must be immediately consistent. If two concepts can be eventually consistent, they belong in separate aggregates.
@@ -19,7 +15,6 @@ Guide tactical domain model design within a bounded context.
 
 ## Entity Design
 
-- Entities have identity that persists across state changes.
 - Encapsulate state behind behavior methods. Avoid public setters.
 - Validate state transitions within the entity. Invalid transitions must throw domain exceptions.
 - Name entities using ubiquitous language, not technical patterns.
@@ -36,7 +31,7 @@ Guide tactical domain model design within a bounded context.
 - Name domain events in past tense to describe what happened (for example: `OrderPlaced`, `PaymentReceived`, `InventoryReserved`).
 - Include only the data needed by consumers: aggregate ID and relevant business data.
 - Never include full entity references in domain events. Use IDs and flattened data.
-- Ensure event handlers are idempotent.
+- Make event handlers idempotent.
 
 ## Domain Service Design
 
