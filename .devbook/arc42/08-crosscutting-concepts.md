@@ -126,7 +126,7 @@ load:
 | Layer | Holds | Loaded |
 | --- | --- | --- |
 | `AGENTS.md` | Standing rules for working in this repository | Every session; `CLAUDE.md` imports it, `.github/copilot-instructions.md` points at it |
-| `.agents/rules/<topic>.md` | A rule for one kind of file, with `name`, `description`, `paths` | When a host reads a matching file, through `.claude/rules/<topic>.md` (`paths`) and `.github/instructions/<topic>.instructions.md` (`applyTo` = `paths.join(",")`) |
+| `.agents/rules/<topic>.md` | A rule for one kind of file, with `name`, `description`, `paths` | When a host reads a matching file, through its two [wrappers](12-glossary.md) |
 | `plugins/<name>/resources/<contract>.md` | Text a plugin's skill or agent needs, `name` and `description` only | When an asset references it by path |
 | A plugin's `sessionStart` hook | The few rules that apply to every task the plugin serves | Every session the plugin is enabled in — [SessionStart Twin Hook](#sessionstart-twin-hook) |
 
