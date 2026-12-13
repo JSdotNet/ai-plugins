@@ -18,11 +18,10 @@ only in the marketplace's own repository; where it is absent, the contract is th
 ## Workflow
 
 1. Review related agent and instruction files, and reuse their patterns.
-2. Define role, priorities, constraints, and quality expectations.
-3. Draft the frontmatter and the body per create-agent.md: purpose first, then behavior,
+2. Draft the frontmatter and the body per create-agent.md: purpose first, then behavior,
    constraints, and references — adding each section only when the agent needs it.
-4. Prune against [spec-conciseness.md](../../resources/spec-conciseness.md): 80-line body
+3. Prune against [spec-conciseness.md](../../resources/spec-conciseness.md): 80-line body
    budget, no rule stated twice.
-5. List the agent under `agents` in the Claude manifest, then run
+4. List the agent under `agents` in the Claude manifest, then run
    `node tools/check-assets.mjs` to confirm the tools list matches `tools/tool-map.json` and
    the agent is valid for both hosts.
