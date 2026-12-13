@@ -19,12 +19,11 @@ only in the marketplace's own repository; where it is absent, the contract is th
 
 ## Workflow
 
-1. Define plugin intent and boundaries.
-2. Draft or update both manifests per create-plugin.md, and confirm every component path maps
+1. Draft or update both manifests per create-plugin.md, and confirm every component path maps
    to an existing folder.
-3. Update the plugin `README.md` with install and reinstall guidance.
-4. Write the Claude hook twin when there is a `sessionStart` prompt, the marketplace entry,
+2. Update the plugin `README.md` with install and reinstall guidance.
+3. Write the Claude hook twin when there is a `sessionStart` prompt, the marketplace entry,
    and the `copilot-plugins.md` row; set a changed plugin's version in all four places with
    `node tools/bump-version.mjs <plugin> [patch|minor|major]`.
-5. Prune against [spec-conciseness.md](../../resources/spec-conciseness.md), then run
+4. Prune against [spec-conciseness.md](../../resources/spec-conciseness.md), then run
    `node tools/check-assets.mjs` to confirm the plugin loads in both hosts.
