@@ -2,7 +2,8 @@
   "id": "ai-plugins",
   "bindings": {
     "delivery.tracker": {
-      "provider": "backlog"
+      "provider": "mcp",
+      "server": "backlog"
     }
   },
   "phases": {
@@ -324,7 +325,7 @@
       }
     },
     "delivery": {
-      "pluginVersion": "1.43.0"
+      "pluginVersion": "1.46.0"
     },
     "schedule": {
       "enabled": [
