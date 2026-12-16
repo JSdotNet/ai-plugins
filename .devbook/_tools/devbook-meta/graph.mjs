@@ -28,7 +28,6 @@ import {
     proofIssues,
     provedByCases,
     scenarioNameIssues,
-    DEFAULT_TESTING_LEVEL,
     RATING_FIELD,
     RULE_FIELD,
     SLO_FIELD,
@@ -38,7 +37,7 @@ import {
 } from "./metadata.mjs";
 import { changeFiles, checkDelta } from "./delta.mjs";
 import { demoProblems, linkedWalkthroughs, requirementScenarios } from "./demo.mjs";
-import { scenarioProblems } from "./scenario.mjs";
+import { scenarioProblems, testingLevelOf } from "./scenario.mjs";
 import { proseIssues, prosePolicyOf } from "./prose-budget.mjs";
 import { c4Graph } from "./c4-graph.mjs";
 
@@ -373,7 +372,12 @@ export { DEVBOOK_FOLDER_NAMES, DEVBOOK_ROOT, CHANGES_ROOT };
 // `## Runtime`, and an `image` one under its `## Structure`. Both are added
 // with a safe default; `046-blocks-are-external` moves what a repository
 // wrote under the old meaning, one confirmed move at a time.
-export const CONTRACT_VERSION = 46;
+//
+// 47 moves a run's local evidence to `.evidence/` at the repository root, the
+// folder every evidence procedure writes and Spec Check, `pr-body`, and
+// `publish-evidence` read. No chapter changes shape; `047-evidence-folder`
+// rewrites each adopted procedure still as it landed.
+export const CONTRACT_VERSION = 47;
 
 // The oldest contract a reconcile still carries forward. A migration lives
 // for the major version it ships in: a major release raises this to the
@@ -414,21 +418,6 @@ async function prosePolicyAt(repoRoot) {
     }
 }
 
-/**
- * The repository's `policy["testing.level"]`, read from the committed
- * `.devbook/config.json`. No overlay may set it, so the committed file is the
- * effective value. An absent file, key, or unreadable file is the default; the
- * value's shape is the stack config check's to refuse.
- */
-async function testingLevelOf(repoRoot) {
-    try {
-        const config = JSON.parse(await readFile(path.join(repoRoot, DEVBOOK_ROOT, "config.json"), "utf8"));
-        const level = config?.policy?.["testing.level"];
-        return Number.isInteger(level) ? level : DEFAULT_TESTING_LEVEL;
-    } catch {
-        return DEFAULT_TESTING_LEVEL;
-    }
-}
 
 /**
  * What a derived artifact stamps as `generatedBy`: a repo-relative path to the
