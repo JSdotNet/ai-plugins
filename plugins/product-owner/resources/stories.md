@@ -14,15 +14,7 @@ description: Story writing standards for Product Owner backlog artifacts.
 ## Core Quality Standard
 
 - Every story should be clear, valuable, and small enough for one sprint.
-- Prefer INVEST thinking:
-
-  - Independent
-  - Negotiable
-  - Valuable
-  - Estimable
-  - Small
-  - Testable
-
+- Prefer INVEST thinking.
 - Use the 3Cs mindset:
 
   - Card: concise written story
@@ -137,7 +129,5 @@ As a <persona>, I want <goal>, so that <benefit>.
 
 - [ ] Story follows required section order.
 - [ ] Wording is concise and to the point.
-- [ ] Acceptance criteria are clear and testable.
-- [ ] Uncertainties are visible with `⚠️` at end of title and/or relevant line.
 - [ ] Jira fields section includes at least Type and Epic Link.
 - [ ] Markdown formatting passes repository baseline rules.

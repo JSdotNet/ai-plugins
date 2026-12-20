@@ -90,10 +90,6 @@ use the `create-github-issue` or `update-github-issue` skills from the `github` 
 - Use `As a ..., I want ..., so that ...` only when the artifact is explicitly English.
 - Keep stories concise: one goal, one user need, no filler text.
 - Keep story context inside `## Description` with only essential details.
-- Keep open questions in `## Description` and mark each uncertainty with `⚠️` at the end of the relevant line.
-- If a heading or label indicates uncertainty, place `⚠️` at the end of that heading or label.
-- Keep acceptance criteria in a separate `## Acceptance Criteria` section.
-- Add optional `## Test Instructions` only when useful, and keep it simple.
 - Flag oversized stories and suggest splits.
 
 ## Bug Responsibilities
@@ -115,10 +111,7 @@ use the `create-github-issue` or `update-github-issue` skills from the `github` 
 
 ## Synchronization Readiness Responsibilities
 - Produce backlog artifacts that are ready for Jira or GitHub issue synchronization.
-- Keep field labels and section names predictable for downstream mapping.
 - Do not execute issue tracker create/update operations from this agent.
-- Name the `jira` plugin's skills for Jira sync.
-- Route GitHub issue sync to the `create-github-issue` or `update-github-issue` skills (from the `github` plugin) directly.
 
 ## Jira and Confluence Context Responsibilities
 - Use Confluence MCP tools only when the user asks to enrich backlog content with source context.

@@ -5,12 +5,6 @@ description: Dedicated rules for creating and refining GitHub Actions workflow f
 
 # Create Workflow Instructions
 
-## Purpose
-
-- Standardize authoring of `.github/workflows/*.yml` assets planned, built, and reviewed through the spec workflow.
-- Enforce security-first defaults so generated workflows are safe to merge without a separate hardening pass.
-- Keep workflow scope explicit and traceable back to an approved plan.
-
 ## When To Apply
 
 - Apply when a request asks to create, extend, or harden a GitHub Actions workflow file.

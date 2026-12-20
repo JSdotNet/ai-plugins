@@ -72,10 +72,6 @@ there: whether to hand off is the caller's decision.
 - [Infographic instructions](../resources/infographics.md)
 - [Shared authoring procedure](../resources/document-authoring.md) — inputs, gap markers, what may be published, saving
 
-### Available Handoffs
-
-- [Profile agent](../agents/profile.agent.md)
-
 ## Operating Principles
 
 1. **Confirm artifact scope.** Verify which file, folder, or asset type is in scope before drafting or rendering.

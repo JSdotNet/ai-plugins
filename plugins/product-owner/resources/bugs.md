@@ -151,7 +151,4 @@ description: Bug writing standards for Product Owner backlog artifacts.
 ## Final Checklist
 
 - [ ] Bug follows required section order.
-- [ ] Reproduction and behavior sections are clear.
-- [ ] Acceptance criteria are testable.
-- [ ] Jira fields section is complete enough for later import.
 - [ ] Markdown formatting passes repository baseline rules.
