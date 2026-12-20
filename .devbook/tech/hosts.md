@@ -83,8 +83,11 @@ Claude Code function hooks are TypeScript and TSX modules a plugin names under `
 `hooks/hooks.json`. They run inside a session and add commands, panes, bands above the prompt,
 and status line entries. Copilot has no equivalent.
 
-- **Used for** — the `claude-desktop-mods` plugin's `/handoff-to` band and pane, its
-  `/context-view` pane, and its account bar. `hooks/register.ts` registers them. They are typed against the
-  manifest's `types` and tested with the `claude-code/testing` runner.
-- **Why** — the only way a plugin draws its own interface inside a Claude Code session. It
-  ships apart from `claude-desktop` so the hooks hot-reload on their own.
+- **Used for** — two plugins' modules, each typed against its manifest's `types` and tested with
+  the `claude-code/testing` runner:
+  - `claude-desktop-mods` registers its `/handoff-to` band and pane, its `/context-view` pane, and
+    its account bar in `hooks/register.ts`.
+  - `spec-builder` shows an edited asset's body lines against its budget in the status line, from
+    `hooks/budget-status.ts`.
+- **Why** — the only way a plugin draws its own interface inside a Claude Code session.
+  `claude-desktop-mods` ships apart from `claude-desktop` so the hooks hot-reload on their own.
