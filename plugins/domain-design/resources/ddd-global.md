@@ -8,7 +8,7 @@ description: Core Domain-Driven Design principles and ubiquitous language enforc
 ## Core Principles
 
 1. **Domain first.** Business domain concepts drive all design decisions. Technology choices follow domain boundaries, not the other way around.
-2. **Ubiquitous language.** Use one shared language between domain experts, developers, and documentation. Every domain term must have exactly one definition within a bounded context.
+2. **Ubiquitous language.** Use one shared language between domain experts, developers, and documentation.
 3. **Bounded contexts are autonomous.** Each bounded context owns its models, language, and rules. The same real-world concept may have different representations in different contexts.
 4. **Explicit boundaries.** Always define where one bounded context ends and another begins. Ambiguous boundaries lead to coupled systems.
 5. **Model integrity.** Protect the domain model from corruption by external systems, legacy code, or other bounded contexts through anti-corruption layers and published language contracts.
