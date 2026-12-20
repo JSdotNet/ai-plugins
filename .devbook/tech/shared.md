@@ -5,9 +5,8 @@ rating: adopted
 ```
 
 This file records the formats and protocols every layer builds on: what an asset is written in, and how a
-plugin reaches a tool server. The tools recorded here are only the MCP servers this
-repository's own manifests declare and the Aspire and Playwright CLIs its skills run. What a
-specialist targets in a consuming repository is that repository's stack.
+plugin reaches a tool server. What is left out is in
+[the technology graph](technology-graph.md).
 
 ## Markdown
 
