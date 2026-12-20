@@ -5,9 +5,8 @@ rating: adopted
 ```
 
 This file records the formats and protocols every layer builds on: what an asset is written in, and how a
-plugin reaches a tool server. The tools recorded here are only the MCP servers this
-repository's own manifests declare and the Aspire and Playwright CLIs its skills run. What a
-specialist targets in a consuming repository is that repository's stack.
+plugin reaches a tool server. What is left out is in
+[the technology graph](technology-graph.md).
 
 ## Markdown
 
@@ -100,8 +99,8 @@ depends-on: [".devbook/tech/shared.md#mcp", ".devbook/tech/shared.md#aspire-cli"
 This is the MCP server the Aspire CLI starts with `aspire agent mcp`. The `qa` plugin declares
 it in both manifests.
 
-- **Used for** — the fallback for a host without a shell: the `qa` agents read resources,
-  logs, and traces of the application under test through it, and the `claude-desktop` `start`
+- **Used for** — the fallback for a host without a shell. The `qa` agents read resources,
+  logs, and traces of the application under test through it. The `claude-desktop` `start`
   skill reads readiness and the URL through one the session already has. Nothing new uses it.
 
 ## Playwright CLI
