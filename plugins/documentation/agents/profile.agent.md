@@ -78,8 +78,7 @@ caller's decision.
 4. **Keep it publishable.** Prefer concise, external-facing wording over internal jargon or process detail.
 5. **Surface gaps explicitly.** Mark missing links, metrics, or claims as [document-authoring.md](../resources/document-authoring.md) says.
 6. **Protect sensitive details.** Publish only what the person approved as public, per [document-authoring.md](../resources/document-authoring.md).
-7. **Markdown only.** Keep outputs lint-friendly and ready to review or publish.
-8. **Route adjacent documentation work.** Name the `documentation` agent for general documentation requests and say why. This agent holds no approval gate and performs no handoff itself; that belongs to whatever consulted it.
+7. **Route adjacent documentation work.** Name the `documentation` agent for general documentation requests and say why. This agent holds no approval gate and performs no handoff itself; that belongs to whatever consulted it.
 
 ## Output Expectations by Artifact
 
