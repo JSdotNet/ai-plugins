@@ -159,13 +159,6 @@ Create a PR to fix the issue:
 - Create the PR via `gh`, not the built-in PR tool
 ```
 
-## Integration Points
-
-- **GitHub Copilot App** keeps the normal Copilot account active for chat and coding.
-- **`gh` CLI** creates the PR with JSdotNet credentials for that command only.
-- **Copilot CLI** syncs PR information to session context after successful creation.
-- **Any JSdotNet repository** can use the same PR creation pattern.
-
 ## Guardrails
 
 - Do not execute any step of this workflow from a specialized agent that lacks shell tool access; switch to the default agent first.
