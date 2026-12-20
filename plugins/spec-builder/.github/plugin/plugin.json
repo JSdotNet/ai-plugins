@@ -1,7 +1,7 @@
 {
   "name": "spec-builder",
   "description": "Copilot plugin focused on GitHub customization asset authoring workflows.",
-  "version": "0.6.3",
+  "version": "0.6.4",
   "author": {
     "name": "Job Schepers"
   },
