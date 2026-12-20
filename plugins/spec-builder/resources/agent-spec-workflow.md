@@ -5,11 +5,6 @@ description: Defines the single-agent authoring workflow for GitHub customizatio
 
 # Spec Workflow Instructions
 
-## Purpose
-
-- Enforce one predictable workflow for customization asset authoring.
-- Keep the plugin to a single agent that uses the plugin `create-*` skills.
-
 ## Required Sequence
 
 Scope, Plan, Build, Verify, Report — in that order, as expanded in the agent's `## Workflow`
