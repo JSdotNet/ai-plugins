@@ -51,7 +51,9 @@ pull requests.
 
 - Commit after every change, one logical change per commit.
 - Leave nothing uncommitted when handing back.
-- Never push and never open a pull request until asked.
+- Never push and never open a pull request until asked. One
+  exception: a `flow-*` run pushes its own branch and opens a **draft** at Personal Validation,
+  before asking. Nothing is marked ready for review or merged until the person approves there.
 
 ## Plugin layout
 
