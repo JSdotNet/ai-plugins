@@ -64,9 +64,9 @@ Validation checklist for domain design artifacts. Use during and after design se
 
 ## Documentation Structure Checklist
 
-- [ ] A `context-map.md` exists with the domain overview.
+- [ ] The context map exists where `domain-documentation-structure.md` puts it.
 - [ ] One folder (or, without a domain folder, one file) exists per bounded context, named in kebab-case.
-- [ ] `context-map.md` links to each bounded context.
+- [ ] The context map names each bounded context.
 - [ ] Each file carries the metadata `domain-documentation-structure.md` requires for its layout.
 - [ ] All required sections are present in each file.
 - [ ] Cross-references between files use relative Markdown links.

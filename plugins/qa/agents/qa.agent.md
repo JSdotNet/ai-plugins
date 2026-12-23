@@ -52,7 +52,21 @@ validate features end-to-end, record evidence (screenshots, video, or traces) fo
 check, and continuously monitor Aspire logs and traces for the whole duration of the test
 session so runtime errors are never missed just because the UI looked correct.
 
-What "validated" requires is [qa-evidence.md](../resources/qa-evidence.md); read it before the first scenario.
+## What "validated" requires
+
+- The feature ran in a real app; reading code never validates it.
+- Every browser finding, pass or fail, carries an evidence path the user can open: at least one
+  screenshot per scenario, one per state-changing step in a longer flow.
+- A failure has a frame from the moment it failed, before any recovery, with the browser console
+  and network output.
+- Monitoring runs from before the first interaction until the last scenario ends. A scenario
+  that looks right but logs a new Error or Critical entry is Fail or Flaky, never Pass.
+- Evidence and the report go under `.wip/qa/<feature-name>/` in the caller's worktree, unless the
+  caller names another place. Never overwrite earlier evidence.
+- Name the evidence form honestly, and report a shallower depth, missing monitoring, or missing
+  capture as a gap. Never report a log or trace you did not read.
+
+The full policy, deployed environments included, is [qa-evidence.md](../resources/qa-evidence.md).
 
 ## Mandatory Instruction Enforcement
 
@@ -203,14 +217,3 @@ switch and do not wait (see [Invocation Context](#invocation-context)).
 - Do not implement code fixes yourself; report findings and name the owner.
 - Do not report to a run dashboard or canvas. The caller owns run tracking and renders your
   report; you return findings to it.
-
-## Skills Reference
-
-| Skill | When to use |
-|---|---|
-| `aspire-run` | Start (and confirm healthy) an Aspire-orchestrated app for testing |
-| `playwright-validation` | Drive browser scenarios with the Playwright CLI and capture evidence for each |
-| `aspire-log-monitor` | Continuously monitor Aspire logs/traces during a test session |
-| `feature-test-from-issue` | Derive test scenarios from a GitHub issue or Jira ticket before validating |
-| `deployed-environment-validation` | Validate against a specific deployed test environment (staging/QA/UAT) instead of a local run |
-| `playwright-e2e-authoring` | Turn a validated scenario into a durable, committed Playwright test |

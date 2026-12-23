@@ -21,30 +21,31 @@ choice, and open no record.
 
 ## One record per concern
 
-- The file is the concern: `adr/<concern>.md`, a kebab-case slug with no number —
-  `adr/storage.md`, `adr/api.md`. It always describes the standing choice.
+- The file is the concern: `adr/<NNNN>-<concern>.md` — `adr/0001-storage.md`, `adr/0002-api.md`.
+  The number belongs to the concern, so a new decision keeps it. It always describes the standing choice.
 - A new decision on a covered concern rewrites that record: the choice, `## Why`, and
   `## Rejected` are brought in line, and a row is added to `## History`. Open a new file only
   for a concern no record covers.
 - Two concerns always decided together are one record; a record growing a second subject is
   two.
-- A concern the system no longer has is marked `status: deprecated` and says what happened.
-  Never delete a record.
+- A concern the system no longer has says so in its standing choice and a history
+  row. Never delete a record.
 
 ## Shape, in this order
 
 - The title, then the metadata block, then the standing choice in one or two sentences.
 - `## Why` — the reasons that carry the choice today.
 - `## Rejected` — each alternative considered and why it lost.
-- `## History` — a table `| Date | Change |`, newest first, one row per decision: the date,
-  what changed, and why in a clause. The bottom row is the concern's first choice. The
+- `## Consequences` — what the choice costs and the risks it accepts; omit it when there are
+  none.
+- `## History` — a table `| Date | Change | Why |`, newest first, one row per decision. The bottom row is the concern's first choice. The
   record's `date` field carries the newest row's date.
 
 Each `##` section carries its own metadata block when the folder rule asks for one.
 
 ## Proposals
 
-A proposed change lives in the concern's record: set `status: proposed` and add a
+A proposed change lives in the concern's record, on the branch of its pull request, as a
 `## Proposed` section stating the candidate choice against the standing one. Decided, fold it
 into the choice and a history row and remove the section; declined, add a history row saying
 so and remove the section. Never write a proposal as a separate document.

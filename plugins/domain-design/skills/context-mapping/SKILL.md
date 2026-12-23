@@ -20,13 +20,13 @@ description: 'Define and validate bounded context boundaries and map the relatio
 3. Per bounded context, write its purpose and its ubiquitous language, and classify its
    deployment type as **Service** or **Module** per strategic-design.md.
 4. Name each relationship between contexts with a pattern from strategic-design.md.
-5. Draw the context map as a `flowchart LR` per the Context Map Diagram Conventions in
+5. Without a C4 workspace, draw the context map as a `flowchart LR` per the Context Map Diagram Conventions in
    [ddd-diagram.md](../../resources/ddd-diagram.md): pattern labels on edges as text, and each
    node coloured by deployment type with the Service/Module palette — never an edge.
 6. Run the Context Boundary Validation checklist in strategic-design.md, and report each item
    that fails.
 7. Write per [domain-documentation-structure.md](../../resources/domain-documentation-structure.md):
-   the contexts, relationships, published languages, and the diagram in `context-map.md`; per
-   context, its purpose and boundary in `context.md`, its terms under `## Ubiquitous Language`
-   in `domain.md`, and its relationships in the dependency tables. Generate the SVG per
-   "Landing and SVG" in ddd-diagram.md.
+   the contexts, their relationships, and the map in the C4 workspace when the repository has
+   one, else in `context-map.md`; per context, its purpose and boundary in `context.md`, its
+   terms under `## Ubiquitous Language` in `domain.md`, and its relationships in the dependency
+   tables. Generate the SVG of a Mermaid map per "Landing and SVG" in ddd-diagram.md.

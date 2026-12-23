@@ -7,6 +7,9 @@ description: Defines rules, notation standards, and quality gates for sequence d
 
 Prose follows `prose.md`; where the diagram lands and what goes beside it, `diagram-output.md`.
 
+With a C4 workspace (`diagram-output.md`), draw a scenario across elements as a `dynamic` view
+there and use only the scope and title rules below.
+
 ## Scope Guidance
 
 - One diagram per scenario.

@@ -1,6 +1,6 @@
 ---
 name: tdr-global
-description: What a technical debt record holds, how it is numbered and dated, its status, and the tdr/ index.
+description: What a technical debt record holds, how it is numbered and dated, how it is paid off, and the tdr/ index.
 ---
 
 # Technical Debt Records
@@ -17,14 +17,13 @@ not here. A choice that was right is a decision record (`adr-global.md`), not de
 
 ## One record per item, numbered and dated
 
-- The file is `tdr/<n>-<slug>.md` — `tdr/7-no-retry-budget.md`. The number orders the folder;
-  do not zero-pad it. Take the next number after the highest in the folder, and never reuse
+- The file is `tdr/<NNNN>-<slug>.md` — `tdr/0007-no-retry-budget.md`. Take the next number after the highest in the folder, and never reuse
   one.
 - The metadata block carries `date`: the day the debt was logged. It never changes when the
   record is edited.
-- Status uses the arc42 folder's vocabulary. Open debt is `active`, written by omitting the
-  field. Paid-off debt is `status: deprecated`, and the record says when and how it was paid.
-  Never delete a record.
+  A devbook folder also asks for `severity`.
+- Paid-off debt keeps its record: `## Paid` says when and how it was paid. Never delete one, and
+  never write a workflow status into it.
 
 ## Shape, in this order
 
@@ -35,7 +34,7 @@ not here. A choice that was right is a decision record (`adr-global.md`), not de
 - `## Impact` — what it costs today, per quality attribute, delivery, or operations it
   touches. Concrete and measurable where possible.
 - `## Remediation` — each candidate fix with its trade-off, and the one chosen, if any.
-- `## Paid` — only once deprecated: the date and the change that paid it.
+- `## Paid` — only once it is paid off: the date and the change that paid it.
 
 Link the building blocks and chapters it affects through `related`; do not restate them.
 

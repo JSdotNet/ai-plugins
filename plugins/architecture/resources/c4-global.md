@@ -7,6 +7,9 @@ description: Defines rules, notation standards, and quality gates for C4 archite
 
 Prose follows `prose.md`; where the diagram lands and what goes beside it, `diagram-output.md`.
 
+With a C4 workspace (`diagram-output.md`), use the relationship, naming, and scope rules below
+and skip the Mermaid keywords and colours.
+
 ## Notation Standards
 
 ### Relationship Conventions

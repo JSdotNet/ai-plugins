@@ -18,9 +18,9 @@ Apply [tdr-global.md](../../resources/tdr-global.md) and [prose.md](../../resour
    otherwise ask for a path.
 2. Read the `tdr/` index. If a record already covers the item, update it instead of opening a
    second one.
-3. New item: take the next number, create `tdr/<n>-<slug>.md` in the contract's shape, and
+3. New item: take the next number, create `tdr/<NNNN>-<slug>.md` in the contract's shape, and
    set `date` to today.
-4. Paid item: set `status: deprecated` and add `## Paid`.
+4. Paid item: add `## Paid`.
 5. Update the index line, creating the index with `index: root` if it is missing. Leave
    `11-risks-and-technical-debt.md` linking to the index.
 

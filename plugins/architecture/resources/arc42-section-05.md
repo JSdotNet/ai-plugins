@@ -35,7 +35,7 @@ blocks that need refinement, and the source directory layout.
 
 ## Level 1: Overall System
 
-<C4 Level 2 Mermaid fence>
+<C4 Level 2 diagram>
 
 | Building Block | Responsibility | Interfaces | Source |
 | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ Open issues: <known limitations, linked to their debt records>.
 
 ## Level 2: <Block>
 
-<Why this block is refined; C4 Level 3 Mermaid fence; its inner blocks, each as a black box.>
+<Why this block is refined; C4 Level 3 diagram; its inner blocks, each as a black box.>
 ```
 
 ## Relationship to other sections
