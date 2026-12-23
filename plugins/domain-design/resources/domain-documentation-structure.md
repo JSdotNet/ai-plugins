@@ -13,48 +13,28 @@ chapter set, and the metadata, and a second spec here would only drift from it.
 
 ## When The Repository Has A Domain Folder
 
-Write there, and follow the folder's own rule for everything else. The layout, as of devbook
-1.9.0 (contract 18):
+Read that folder's own rule file before writing: `devbook-domain.md`, under `.agents/rules/`, or
+the wrapper of the same name under `.claude/rules/` or `.github/instructions/`. It names the
+files, chapters, and metadata. Then look at one existing context for how the rule is applied.
 
-```
-.devbook/domain/
-  context-map.md        # strategic view: subdomains, context map, published languages
-  <bounded-context>/    # kebab-case, matching the name used in code and ADRs
-    context.md          # the boundary, feature flags, settings, deployment values;
-                        # actors and dependencies until they outgrow it
-    domain.md           # aggregates, domain services, events; terms under Ubiquitous Language
-    domain.invariants.md  # what the aggregates on domain.md enforce, one rule per chapter
-    features.md         # what a user can do, in business language — or skills.md, never both
-    requirements.md     # one SHALL sentence per chapter, with the scenarios that prove it
-    model.md            # structural model only
-    flow.md             # optional: lifecycle and process flows
-    actors.md           # optional: split out of context.md once it is too small for them
-    dependencies.md     # optional: same, for the dependency tables
-    <base>.<name>.md    # optional: one chapter split out of the file it is named after
-    domain.<name>.invariants.md  # beside a split domain.<name>.md, for its aggregate
-```
+The skills here name an artifact, and the folder rule decides its file. Where the repository also
+has `.devbook/arc42/workspace.dsl`, strategic design lives in that C4 workspace, not in `domain/`:
 
-Five things follow from that convention and are the ones most often got wrong:
+| Artifact in a skill | With the C4 workspace |
+| --- | --- |
+| Bounded context, Service or Module | The `container` or `component` element that hosts it, named in `c4` in its `context.md` |
+| Relationship between contexts | A relationship whose description opens with the pattern: `"ACL: reads the order total"` |
+| Subdomain class | The tag `Core`, `Supporting`, or `Generic` on the element |
+| Context map, subdomain landscape, interaction overview | A view of the workspace, embedded once in an `arc42/` chapter; never Mermaid |
+| Flow across contexts | A `dynamic` view, embedded in the runtime view chapter |
+| Flow or lifecycle inside one context | Mermaid, opening the chapter of what moves |
 
-- One **folder** per bounded context. A new context starts with `context.md`, `domain.md`,
-  `domain.invariants.md`, `model.md`, one of `features.md` or `skills.md`, and `requirements.md`.
-- There is no `naming.md` and no glossary file: a term that is already a chapter carries its
-  surface names in `aliases`; any other term is a `term` chapter in `domain.md`.
-- Every rule that is kept or broken lives in `requirements.md` or an invariants subpage, not
-  in prose, and there is no separate `invariants.md`. A deployment or environment value is a
-  `setting` chapter in `context.md`, not a flag.
-- An `### Invariant:` is one claim with an `Enforced at:` line and no `#### Scenario:`; the
-  `unit` test in its `tests` proves it. Behaviour files are titled by kind — `# Requirements`,
-  `# Invariants` — never by the context.
-- `status` follows `devbook-chapter-metadata.md`: absent reads as `active`, so a settled chapter
-  omits it. There is no `done` — a domain model is the current agreed model, not a task queue.
-
-Read that folder's rule file before writing, and never hand-edit anything under `_meta/` — it is
-generated.
+`devbook-arc42.md` holds the rule for the workspace. Never create a `context-map.md` or a
+`flow.md` in a folder whose rule does not name it.
 
 ## When It Does Not
 
-Ask for a path, defaulting to `docs/domain/`, and keep the same shape one level flatter: a
+Use the path the brief names, else `docs/domain/`, and keep the same shape one level flatter: a
 `context-map.md` overview plus one kebab-case file per bounded context, cross-linked, each
 opening with `title`, `context`, and `last-updated` frontmatter.
 
@@ -64,6 +44,6 @@ opening with `title`, `context`, and `last-updated` frontmatter.
   Domain events PascalCase and past tense — `OrderPlaced`.
 - Terms as domain experts actually say them, with synonyms recorded as aliases rather than as
   separate terms.
-- Adding a context adds its folder or file and updates the context map. Modifying one touches
-  only that context and the cross-references that name it.
+- Adding a context adds its folder or file and updates the context map. Modifying
+  one touches only that context and the cross-references that name it.
 - Record unresolved domain decisions explicitly rather than resolving them by invention.

@@ -27,7 +27,7 @@ description: 'Model the interactions between bounded contexts: integration event
    - **Data contract** — what crosses the boundary and in what shape.
    - **Failure handling** — retry, compensating action, or circuit breaker.
 5. Record each relationship in the dependency tables of the context that depends
-   (`## Dependencies` in `context.md`, or `dependencies.md`), and each published language in
-   `context-map.md`, per
+   (`## Dependencies` in `context.md`, or `dependencies.md`), and each relationship and
+   published language where the context map holds them, per
    [domain-documentation-structure.md](../../resources/domain-documentation-structure.md).
    The diagrams are `domain-interaction-diagram`'s; it reads these tables.

@@ -6,6 +6,8 @@ description: Mermaid diagram conventions for DDD domain design artifacts.
 # DDD Diagram Instructions
 
 The one diagram contract for this plugin: every diagram skill reads it, and none restates it.
+Where the repository has a C4 workspace, `domain-documentation-structure.md` says which of these
+diagrams are views of it instead of Mermaid.
 Over the 60-line budget by design: it holds the conventions for six diagram types, each with
 the example that fixes its syntax.
 

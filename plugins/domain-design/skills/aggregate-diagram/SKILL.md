@@ -19,7 +19,7 @@ The bounded context's `domain.md` with its aggregates. If it has none yet, repor
    stereotypes, relationship syntax, and one `style <ClassName> fill:...,stroke:...,color:...`
    line per class. Use `style`, never `classDef` or `:::` — Mermaid ignores those on
    `classDiagram` nodes.
-4. Confirm with the user before overwriting an existing diagram.
+4. Refresh an existing diagram in place, and report what changed in it.
 5. Embed it in the context's `model.md`, the structural model, per
    [domain-documentation-structure.md](../../resources/domain-documentation-structure.md), and
    generate the SVG per "Landing and SVG" in ddd-diagram.md.

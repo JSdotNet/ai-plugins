@@ -12,8 +12,8 @@ description: 'Discover domain events, commands, actors, subdomains, and ubiquito
 
 ## Workflow
 
-1. Read [ddd-global.md](../../resources/ddd-global.md), and confirm the input sources with
-   the user.
+1. Read [ddd-global.md](../../resources/ddd-global.md). Name the input sources you use in
+   the report.
 2. Discover the domain events first, then the commands, actors, policies, read models, and
    external systems behind them, in business language only.
 3. Mark every area of uncertainty or conflict as a hot spot instead of deciding it, and list
@@ -27,7 +27,7 @@ description: 'Discover domain events, commands, actors, subdomains, and ubiquito
 
 ## Output
 
-- An initial `context-map.md` with the subdomain overview and the candidate bounded contexts
+- An initial context map, where that contract puts it, with the subdomain overview and the candidate bounded contexts
   with preliminary boundaries.
 - Each term under `## Ubiquitous Language` in its candidate context's `domain.md`, or as the
   `aliases` of the chapter that models it.
