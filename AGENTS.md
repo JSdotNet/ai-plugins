@@ -51,7 +51,9 @@ pull requests.
 
 - Commit after every change, one logical change per commit.
 - Leave nothing uncommitted when handing back.
-- Never push and never open a pull request until asked.
+- Never push and never open a pull request until asked. One
+  exception: a `flow-*` run pushes its own branch and opens a **draft** at Personal Validation,
+  before asking. Nothing is marked ready for review or merged until the person approves there.
 
 ## Plugin layout
 
@@ -128,7 +130,7 @@ authored with JSdotNet organization credentials via `gh pr create`.
 <!-- devbook:begin -->
 ## Devbook folders
 
-Written by `devbook:init` and kept by `devbook:update`. Edit outside these markers; an edit inside them makes the
+Written and kept by `devbook:init`. Edit outside these markers; an edit inside them makes the
 next reconcile report the section as customized and leave it alone.
 
 This repository keeps its devbook as addressed Markdown chapters. Treat the folders as
