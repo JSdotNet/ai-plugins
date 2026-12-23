@@ -10,7 +10,8 @@ test shape, what to mock, the anti-patterns, the integration seams, and the filt
 runner.
 
 **Seams first.** Test only at the seams the brief or the person names. With none named, ask
-"which public interface do we test?" and wait for the answer before writing a test.
+"which public interface do we test?" when a person can answer; otherwise take the outermost
+public interface the change is reached through and name that choice in the report.
 
 **Loop.** One vertical slice per cycle:
 
