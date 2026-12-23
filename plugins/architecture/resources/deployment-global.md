@@ -10,6 +10,9 @@ Prose follows `prose.md`; where the diagram lands and what goes beside it, `diag
 A deployment diagram shows *where* the C4 Level 2 containers run; reference that diagram for
 the logical view instead of repeating it.
 
+With a C4 workspace (`diagram-output.md`), draw a `deployment` view there and use only the scope
+and naming rules below.
+
 ## Preferred Notation: Mermaid Architecture Diagram
 
 Prefer the Mermaid `architecture-beta` diagram type for infrastructure and cloud topologies. It renders native cloud/infra icons and supports grouping by logical boundary.

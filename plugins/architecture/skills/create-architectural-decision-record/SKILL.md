@@ -22,8 +22,8 @@ Apply [adr-global.md](../../resources/adr-global.md) and [prose.md](../../resour
 4. Covered concern:
    - a decision — rewrite the standing choice, `## Why`, and `## Rejected`, and add a history
      row;
-   - a proposal — set `status: proposed` and add `## Proposed`.
-5. No record covers it: create `adr/<concern>.md` in the contract's shape, with its first
+   - a proposal — add `## Proposed`.
+5. No record covers it: create `adr/<NNNN>-<concern>.md` with the next free number, in the contract's shape, with its first
    history row.
 6. Update the index line for the concern, creating the index with `index: root` if it is
    missing. Leave `09-architecture-decisions.md` linking to the index.

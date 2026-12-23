@@ -34,7 +34,7 @@ and how they differ, and the deployment process.
 
 ## Infrastructure
 
-<Deployment Mermaid fence>
+<Deployment diagram>
 
 <Regions, zones, networks, and security boundaries the diagram does not say.>
 

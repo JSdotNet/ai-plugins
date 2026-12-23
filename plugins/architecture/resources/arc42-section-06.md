@@ -34,7 +34,7 @@ exchanged, and the failures worth documenting.
 
 <Brief description of what happens.>
 
-<sequenceDiagram Mermaid fence>
+<sequence diagram, or dynamic view of the C4 workspace>
 
 1. **<Actor>** → **<Block A>**: <action> — data: <what is sent>
 2. **<Block A>** → **<Block B>**: <action> — processing: <what A does>

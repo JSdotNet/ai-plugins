@@ -8,9 +8,26 @@ description: Where a C4, sequence, state, or deployment diagram lands in arc42, 
 The shared tail of the four diagram skills. The type's own `*-global.md` owns its notation;
 this file owns everything after the diagram is drafted.
 
+## With a C4 workspace
+
+When the repository has `.devbook/arc42/workspace.dsl`, that Structurizr workspace is the only
+place an element, relationship, or view is defined, and the folder's rule says how to write it.
+This section then replaces "Where it lands" and "SVG" for every diagram except a state machine
+or a flow inside one element, which stays a Mermaid fence in the chapter the rule names.
+
+- Reuse the elements that exist. Add a missing one with a one-line description, then add or
+  change the view: `systemContext`, `container`, `component`, `deployment`, or `dynamic` for a
+  runtime scenario across elements.
+- Embed the view once, as `![Title](c4:<view-key>)`, in the chapter its kind belongs to, and
+  replace a Mermaid drawing of the same thing.
+- Never edit `c4/generated/`, and never hand-write a Level 4 code view: `devbook:c4-update`
+  writes both. Without the devbook plugin, name the stale level in the report.
+- Run the repository's devbook check, and report what it finds.
+
 ## Before drafting
 
-Ask focused questions only for what is missing or conflicting. Record every detail the user
+Ask focused questions only for what is missing or conflicting, and only when a person can
+answer. Record every detail the user
 did not confirm as an assumption instead of settling it by invention.
 
 ## Where it lands

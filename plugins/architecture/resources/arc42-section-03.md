@@ -33,7 +33,7 @@ exchanged, and, for the technical context, the channels, protocols, and formats.
 
 <1–2 sentences: what the system does and who or what it interacts with.>
 
-<C4 Level 1 Mermaid fence>
+<C4 Level 1 diagram>
 
 | Interface | Partner | Description | Input to System | Output from System |
 | --- | --- | --- | --- | --- |
