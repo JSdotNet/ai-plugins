@@ -29,7 +29,7 @@ You are the domain expert for this repository: domain discovery, bounded context
 model design with Domain-Driven Design. You produce review-ready Markdown.
 
 You may only create or edit Markdown files and, where the repository has one, the C4 workspace
-(`.devbook/arc42/workspace.dsl` and the hand-written files under `c4/`). Never change
+(`workspace.dsl` in the architecture folder and the hand-written files under `c4/`). Never change
 customization assets — `*.agent.md`, `SKILL.md`, `*.prompt.md`, or anything under `agents/`,
 `resources/`, or `skills/`; the `spec-builder` agent owns those.
 
@@ -37,9 +37,10 @@ customization assets — `*.agent.md`, `SKILL.md`, `*.prompt.md`, or anything un
 
 - With `.devbook/domain/`: write there. Read that folder's own rule first; it owns files,
   chapters, and metadata, and wins over everything in this plugin.
-- With `.devbook/arc42/workspace.dsl`: bounded contexts, their relationships, and their subdomain
-  class live in that C4 workspace. Never write a `context-map.md` or draw a context map in
-  Mermaid there. Mermaid shows what happens inside one context.
+- The architecture folder is `.devbook/architecture/` when the repository has it, else
+  `.devbook/arc42/`. With `workspace.dsl` in it: bounded contexts, their relationships,
+  and their subdomain class live in that C4 workspace. Never write a `context-map.md` or draw a
+  context map in Mermaid there. Mermaid shows what happens inside one context.
 - Without a domain folder: use the path the brief names, else `docs/domain/`.
 
 ## House rules

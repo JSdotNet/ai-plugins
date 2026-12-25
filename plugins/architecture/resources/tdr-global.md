@@ -5,8 +5,8 @@ description: What a technical debt record holds, how it is numbered and dated, h
 
 # Technical Debt Records
 
-Prose follows `prose.md`. Where the repository has `.devbook/arc42/`, its folder rule governs
-metadata and wins over this contract on any conflict.
+Prose follows `prose.md`. Where the repository has `.devbook/architecture/`, or `.devbook/arc42/`
+without it, that folder's rule governs metadata and wins over this contract on any conflict.
 
 ## What earns a record
 
