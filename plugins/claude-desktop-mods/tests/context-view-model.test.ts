@@ -71,10 +71,13 @@ describe('memory imports', () => {
 describe('devbook lens', () => {
   test('places files by folder and flags _meta', () => {
     expect(devbookPlace('.devbook/arc42/adr/x.md', true)).toEqual({ folder: 'arc42', isMeta: false })
+    expect(devbookPlace('.devbook/architecture/adr/x.md', true)).toEqual({ folder: 'architecture', isMeta: false })
+    expect(devbookPlace('plugins/architecture/resources/x.md', true)).toEqual({ folder: 'other', isMeta: false })
     expect(devbookPlace('.devbook/_meta/index.md', false)).toEqual({ folder: '_meta', isMeta: true })
     expect(devbookPlace('docs/domain/orders.md', true)).toEqual({ folder: 'domain', isMeta: false })
     expect(devbookPlace('README.md', false)).toBeUndefined()
     expect(devbookRoot('.devbook/arc42/adr/x.md', 'arc42')).toBe('.devbook/arc42')
+    expect(devbookRoot('.devbook/architecture/adr/history/x.md', 'architecture')).toBe('.devbook/architecture')
   })
 
   test('addresses chapters by heading slug', () => {
