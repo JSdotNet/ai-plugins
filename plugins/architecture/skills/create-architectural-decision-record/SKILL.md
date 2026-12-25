@@ -1,6 +1,6 @@
 ---
 name: create-architectural-decision-record
-description: 'Record, change, or propose an architectural decision in its one record per concern, which always states the standing choice with its reasons, rejected alternatives, and history. Use when: a choice would cost a migration to reverse (storage, API style, hosting, a runtime, an aggregate boundary), an existing decision changes, or a change to one is proposed. DO NOT USE FOR: naming, folder layout, process, ownership, or how a document is written — those stay a sentence where they are stated.'
+description: 'Record, change, or propose an architectural decision in its one record per concern, which always states the standing choice with its reasons and rejected alternatives, and keep its history. Use when: a choice would cost a migration to reverse (storage, API style, hosting, a runtime, an aggregate boundary), an existing decision changes, or a change to one is proposed. DO NOT USE FOR: naming, folder layout, process, ownership, or how a document is written — those stay a sentence where they are stated.'
 ---
 
 # Create Architectural Decision Record

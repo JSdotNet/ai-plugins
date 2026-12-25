@@ -48,9 +48,10 @@ A table `| Date | Change | Why |`, newest first, one row per decision. The botto
 concern's first choice. The record's `date` field carries the newest row's date. The rule the
 repository delivers, under `.agents/rules/` or a host's wrapper of it, decides where the table lives:
 
-- `devbook-architecture`: in `adr/history/<same filename>`, at the record's path below `adr/`, titled
-  `# <record title> History`, its `related` naming the record. Create it with a new record's first
-  row. The record holds no `## History` section and no link to the file, and the file takes no
+- `devbook-architecture`: in `adr/history/`, at the record's path below `adr/` —
+  `adr/history/0001-storage.md` for `adr/0001-storage.md` — titled `# <record title> History`, its
+  `related` naming the record. Create it with a new record's first row, and move it with its
+  record. The record holds no `## History` section and no link to the file, and the file takes no
   number of its own. Open it only when the decision is reopened or the question is how it came to
   stand.
 - Any other rule, or none: in the record's own `## History`, its last section.
