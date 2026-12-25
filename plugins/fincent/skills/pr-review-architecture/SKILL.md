@@ -15,7 +15,7 @@ Review structure and non-functional correctness across every changed layer; doma
 semantics belong to `pr-review-domain`.
 
 1. Load the PR diff, the ADRs in `.devbook/architecture/adr/` (`.devbook/arc42/adr/` when
-   the repository has no `.devbook/architecture/`), and, when a `FIN` key is given,
+   the repository has no `.devbook/architecture/`), never `adr/history/`, and, when a `FIN` key is given,
    the story per [jira-discovery.md](../../resources/jira-discovery.md).
 2. Review every changed file — `**/Application/**`, `**/Infrastructure/**`, `**/Api/**`,
    configuration and deployment files — for:

@@ -14,7 +14,7 @@ per-story loop, write-back, and the summary.
 
 - **Architecture context path** — the architecture documentation folder; default
   `.devbook/architecture/` when the repository has it, else `.devbook/arc42/`, with the ADRs in
-  its `adr/`. Load it once for the batch.
+  its `adr/`, never `adr/history/`. Load it once for the batch.
 - **Draft enabler stories** — `true` (default) saves each enabler `story-review-dev` drafts
   as a Markdown artifact under `.wip/`: title, enabler type, description, and acceptance
   scope. `false` keeps the enabler need in the findings only.
