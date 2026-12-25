@@ -15,8 +15,8 @@ precondition (the PO and domain verdicts) first, and label every finding with it
 legend.
 
 1. Load the story per [jira-discovery.md](../../resources/jira-discovery.md), the
-   architecture documentation and ADRs (`.devbook/arc42/`, `.devbook/arc42/adr/`), any
-   enabler stories or spikes the user names, and the code the story touches. Without
+   architecture documentation and ADRs (`.devbook/architecture/` when the repository has it,
+   else `.devbook/arc42/`, and its `adr/`, never `adr/history/`), any enabler stories or spikes the user names, and the code the story touches. Without
    architecture documentation, review on best-effort reasoning and name the missing context
    in each finding it affects.
 2. Fill the Pre-Refinement (Architect) section of

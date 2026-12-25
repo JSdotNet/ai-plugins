@@ -14,8 +14,9 @@ description: >
 Review structure and non-functional correctness across every changed layer; domain-model
 semantics belong to `pr-review-domain`.
 
-1. Load the PR diff, the ADRs in `.devbook/arc42/adr/`, and, when a `FIN` key is given, the
-   story per [jira-discovery.md](../../resources/jira-discovery.md).
+1. Load the PR diff, the ADRs in `.devbook/architecture/adr/` (`.devbook/arc42/adr/` when
+   the repository has no `.devbook/architecture/`), never `adr/history/`, and, when a `FIN` key is given,
+   the story per [jira-discovery.md](../../resources/jira-discovery.md).
 2. Review every changed file — `**/Application/**`, `**/Infrastructure/**`, `**/Api/**`,
    configuration and deployment files — for:
    - **Dependency direction** — inward only (Infrastructure → Application → Domain).

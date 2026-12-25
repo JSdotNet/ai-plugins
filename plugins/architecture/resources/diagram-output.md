@@ -10,9 +10,9 @@ this file owns everything after the diagram is drafted.
 
 ## With a C4 workspace
 
-When the repository has `.devbook/arc42/workspace.dsl`, that Structurizr workspace is the only
-place an element, relationship, or view is defined, and the folder's rule says how to write it.
-This section then replaces "Where it lands" and "SVG" for every diagram except a state machine
+When `workspace.dsl` exists in `.devbook/architecture/`, or in `.devbook/arc42/` where the
+repository has no such folder, that Structurizr workspace is the only place an element,
+relationship, or view is defined, and the folder's rule says how to write it. This section then replaces "Where it lands" and "SVG" for every diagram except a state machine
 or a flow inside one element, which stays a Mermaid fence in the chapter the rule names.
 
 - Reuse the elements that exist. Add a missing one with a one-line description, then add or
@@ -33,7 +33,8 @@ did not confirm as an assumption instead of settling it by invention.
 ## Where it lands
 
 Embed the diagram in a fenced `mermaid` block inside the chapter it documents, under
-`.devbook/arc42/` when that folder exists and per that folder's rule; otherwise ask for a path.
+`.devbook/architecture/` when that folder exists, else `.devbook/arc42/`, and per that folder's
+rule; with neither, ask for a path.
 
 | Diagram | Chapter |
 | --- | --- |
