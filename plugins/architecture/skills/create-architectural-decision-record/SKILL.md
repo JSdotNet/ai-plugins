@@ -16,18 +16,19 @@ Apply [adr-global.md](../../resources/adr-global.md) and [prose.md](../../resour
 
 1. Test the choice against "What earns a record". If it does not earn one, say where the
    sentence belongs and stop.
-2. Find the records folder: `.devbook/arc42/adr/` when it exists, and read that folder's rule;
-   otherwise ask for a path.
+2. Find the records folder: `adr/` in `.devbook/architecture/` when that exists, else in
+   `.devbook/arc42/`, and read that folder's rule; with neither, ask for a path.
 3. Read the `adr/` index and find the record whose concern covers the choice.
 4. Covered concern:
-   - a decision — rewrite the standing choice, `## Why`, and `## Rejected`, and add a history
-     row;
+   - a decision — rewrite the standing choice, `## Why`, and `## Rejected`, and add the
+     history row where the contract's "History" puts it;
    - a proposal — add `## Proposed`.
-5. No record covers it: create `adr/<NNNN>-<concern>.md` with the next free number, in the contract's shape, with its first
-   history row.
+5. No record covers it: create `adr/<NNNN>-<concern>.md` with the next free number, in the contract's
+   shape, with its first history row in the same place.
 6. Update the index line for the concern, creating the index with `index: root` if it is
    missing. Leave `09-architecture-decisions.md` linking to the index.
 
 ## Output
 
-The changed record and index, and one line naming the concern and what changed.
+The changed record, its history file where it has one, the index, and one line
+naming the concern and what changed.
