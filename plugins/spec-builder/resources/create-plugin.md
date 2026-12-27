@@ -57,7 +57,7 @@ author cannot look up in the repository.
   `copilot-plugins.md` row. Nothing is generated; `node tools/bump-version.mjs <plugin>`
   writes all four versions, and `node tools/check-assets.mjs` fails when the two sides or the
   four versions disagree. The reasoning is in
-  [Crosscutting Concepts](../../../.devbook/arc42/08-crosscutting-concepts.md), in the
+  [Crosscutting Concepts](../../../.devbook/architecture/08-crosscutting-concepts.md), in the
   marketplace's own repository only; this contract is the installed source of the rules.
 - Follow [spec-conciseness.md](spec-conciseness.md) for pruning and
   the 60-line budget.
