@@ -32,14 +32,11 @@ If switching is not possible in the current session, stop and ask the user to re
 
 ## Key Features
 
-- **Deterministic PR creation** through `gh pr create` with JSdotNet credentials.
 - **No App account switching required** for normal Copilot usage.
 - **Branch naming** follows kebab-case conventions such as `add-github-copilot-integration`.
-- **Title generation** follows clear, descriptive patterns.
 - **Labels support** for categorization such as bug, feature, enhancement, and documentation.
 - **Draft PR option** for early feedback.
 - **Maintainer modification** flag for collaboration.
-- **Clear fallback behavior** when the JSdotNet token or required CLI tools are unavailable.
 
 ## Required Workflow
 
