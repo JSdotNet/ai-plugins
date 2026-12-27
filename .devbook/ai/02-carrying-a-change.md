@@ -79,7 +79,7 @@ request behind a Personal Validation gate.
 - **Used for** — the phase maps in `.devbook/config.json`, one per flow. Every phase not listed
   here runs on the session's model.
   - `devbook:validate` runs before `phase-update-base` in both flows.
-  - `architecture:architect` takes scope, plan, and the `arc42/` and `tech/` drafting.
+  - `architecture:architect` takes scope, plan, and the `architecture/` and `tech/` drafting.
   - `documentation:documentation` takes the `ai/` drafting.
   - `devbook:verify-change` is `flow-code`'s spec check.
 - **Adopted by** — nobody yet. The phase maps landed with the 1.19 update on 2026-10-06, and

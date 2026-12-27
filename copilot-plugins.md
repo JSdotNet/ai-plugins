@@ -119,7 +119,7 @@ node tools/check-assets.mjs
 
 All bundles except `copilot-app` are Claude-targeted; that one depends on the Copilot CLI
 canvas extension API, and its Claude sibling is the hand-authored `claude-desktop` bundle, which
-replaces the canvases with an MCP server. See [Crosscutting Concepts](./.devbook/arc42/08-crosscutting-concepts.md)
+replaces the canvases with an MCP server. See [Crosscutting Concepts](./.devbook/architecture/08-crosscutting-concepts.md)
 for the translation rules, known differences, and install instructions.
 
 ## Update Process

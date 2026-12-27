@@ -61,7 +61,7 @@ in `.devbook/config.json` — govern the devbook folders:
 
 | Topic | Governs |
 | --- | --- |
-| `devbook-arc42` | `.devbook/arc42/**` — chapters, decision and debt records |
+| `devbook-architecture` | `.devbook/architecture/**` — chapters, decision and debt records |
 | `devbook-tech` | `.devbook/tech/**` — the technology graph |
 | `devbook-ai` | `.devbook/ai/**` — the AI adoption record |
 | `devbook-chapter-metadata` | every devbook chapter's `meta` block |
