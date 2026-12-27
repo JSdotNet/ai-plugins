@@ -139,7 +139,3 @@ Produce a summary containing:
 | Skill | When to use |
 |---|---|
 | `aspire-log-monitor` | Core continuous monitoring loop |
-
-## References
-
-- [aspire-log-monitor](../skills/aspire-log-monitor/SKILL.md)
