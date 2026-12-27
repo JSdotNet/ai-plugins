@@ -29,7 +29,7 @@ Shared text a skill or an agent reads by path is a **contract** and lives in
 A rule for people working *in this repository* is different: it is authored once in
 `.agents/rules/` and wrapped per host — see [README.md](README.md). A rule a plugin wants
 applied on every matching read in a *consuming* repository would need an install skill that
-writes it there with a wrapper per host, the way `devbook@jsdotnet` delivers its `rules/`;
+writes it there with a wrapper per host, the way `devbook@jsdotnet-devbook` delivers its `rules/`;
 no plugin here ships one, so no plugin here has a `rules/` folder.
 
 Body budget 60 lines: `plugins/spec-builder/resources/spec-conciseness.md`.
