@@ -282,9 +282,7 @@ The final copilot-instructions.md should:
 - Be placed in the .github/copilot directory
 - Reference only patterns and standards that exist in the codebase
 - Include explicit version compatibility requirements
-- Avoid prescribing any practices not evident in the code
 - Provide concrete examples from the codebase
-- Be comprehensive yet concise enough for Copilot to effectively use
 
 Important: Only include guidance based on patterns actually observed in the codebase. Explicitly instruct Copilot to prioritize consistency with existing code over external best practices or newer language features.
 "
