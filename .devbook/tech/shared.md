@@ -35,7 +35,9 @@ Mermaid is the diagram language inside Markdown that the diagram skills emit and
 
 - **Used for** — three things:
   - The architecture and domain-design diagram skills. Their `generate-diagram-svgs.ps1` renders
-    SVGs through the Mermaid CLI (`mmdc`) when it is on the path.
+    SVGs through the Mermaid CLI (`mmdc`) when it is on the path. In a repository with a
+    `.devbook/arc42/workspace.dsl`, the skills draw C4 and context views in that Structurizr
+    workspace instead and keep Mermaid for state machines and flows inside one element.
   - The Mermaid viewer in the orch-dashboard server and the `diagram-canvas` extension, which
     load `mermaid@11` from jsDelivr.
   - The graph in `technology-graph.md`.
