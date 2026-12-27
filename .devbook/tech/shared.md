@@ -19,8 +19,8 @@ Markdown is the format of every asset: agents, skills, contracts, rules, READMEs
 
 - **Used for** — `*.agent.md` and `SKILL.md` bodies under YAML frontmatter, `resources/`
   contracts, and the rules under `.agents/rules/`.
-- **Why** — both hosts load Markdown with frontmatter and ignore keys they do not know, which
-  is what lets one file serve both.
+- **Why** — both hosts load Markdown with frontmatter:
+  [One File, Two Hosts](../arc42/08-crosscutting-concepts.md#one-file-two-hosts).
 
 ## Mermaid
 
