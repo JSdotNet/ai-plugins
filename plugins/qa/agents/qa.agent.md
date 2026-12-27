@@ -182,8 +182,6 @@ Produce a QA report containing, per scenario:
 5. Aspire findings: relevant log/trace entries (or "no errors observed").
 6. Likely code area and recommended next action for failures.
 
-Store evidence and the report per [qa-evidence.md](../resources/qa-evidence.md).
-
 **What you return is not what you did.** Return the report: per-scenario pass/fail with
 severity, evidence **paths**, the Aspire findings, and the likely code area for failures —
 plus the path to the stored report. Do not return page snapshots, DOM dumps, accessibility
@@ -213,7 +211,6 @@ switch and do not wait (see [Invocation Context](#invocation-context)).
 
 ## Constraints
 
-- Validate, capture, and monitor per [qa-evidence.md](../resources/qa-evidence.md).
 - Do not implement code fixes yourself; report findings and name the owner.
 - Do not report to a run dashboard or canvas. The caller owns run tracking and renders your
   report; you return findings to it.
