@@ -5,9 +5,9 @@ description: 'Defines global rules and quality standards for arc42 architecture 
 
 # arc42 Architecture Documentation - Global Instructions
 
-Prose follows `prose.md`. Where the repository has `.devbook/arc42/`, its folder rule governs
-file names, metadata, and structure, and wins over this contract on any conflict. Each section's
-content, inputs, and output template live in `arc42-section-NN.md`, one file per section.
+Prose follows `prose.md`. Where the repository has `.devbook/architecture/`, or `.devbook/arc42/`
+without it, that folder's rule governs file names, metadata, and structure, and wins over
+this contract on any conflict. Each section's content, inputs, and output template live in `arc42-section-NN.md`, one file per section.
 
 ## Economy
 
@@ -30,7 +30,7 @@ Without a level from the user or the brief, match the existing chapters, else us
 
 ## Diagrams
 
-With `.devbook/arc42/workspace.dsl`, C4, deployment, and cross-element runtime diagrams are
+With `workspace.dsl` in that folder, C4, deployment, and cross-element runtime diagrams are
 views of that workspace, embedded per `diagram-output.md`, and a template's Mermaid fence stands
 for that embed. Otherwise draw each diagram as a Mermaid fence inside its chapter with the matching diagram skill —
 `c4-diagram-generator`, `sequence-diagram-generator`, `state-diagram-generator`,
