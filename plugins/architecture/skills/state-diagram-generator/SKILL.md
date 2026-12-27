@@ -17,8 +17,7 @@ description: 'Generate Mermaid stateDiagram-v2 state machines for entity lifecyc
    [state-diagram.prompt.md](prompts/state-diagram.prompt.md).
 2. Take the entity, its states, and its key transitions from the brief and the code; mark each
    one you could not confirm as an assumption.
-3. Draft one `stateDiagram-v2` from the prompt's template, opening with a
-   `%% State machine:` header line.
+3. Draft one `stateDiagram-v2` from the prompt's template.
 4. Land it where the folder's own rule says, such as the aggregate's chapter in a devbook
    `domain/` folder; without such a rule, in §6 when it models one scenario's lifecycle and in
    §8 when it models a shared pattern. Write what goes beside it, and generate the SVG per diagram-output.md.
