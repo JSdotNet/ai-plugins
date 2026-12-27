@@ -21,8 +21,6 @@ xUnit v3 gotchas:
   run stops the test.
 - Skip at runtime with `Assert.Skip("reason")`; skip unconditionally with
   `[Fact(Skip = "reason")]`.
-- The filter syntax differs between VSTest and Microsoft.Testing.Platform — take it from the
-  contract's table.
 
 Libraries:
 
