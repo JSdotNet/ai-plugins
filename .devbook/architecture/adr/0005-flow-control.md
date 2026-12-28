@@ -20,8 +20,8 @@ delegation tool.
   control of its own stages and gates, and two gates can claim the same approval.
 - A specialist with no flow control is usable on its own. A person, a flow from any engine,
   or another host can consult it.
-- The engine now lives in `JSdotNet/devbook`. Keeping flow control here would split the
-  engine across two marketplaces.
+- The engine now lives in `JSdotNet/devbook`, whose own rule is that a role plugin holds no
+  flow control. Keeping flow control here would split the engine across two marketplaces.
 
 ## Rejected
 
