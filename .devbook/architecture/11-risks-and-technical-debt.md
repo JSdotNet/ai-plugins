@@ -1,11 +1,10 @@
 # 11. Risks and Technical Debt
 
 ```meta
-related: [".devbook/architecture/tdr/README.md"]
 ```
 
-Known debt is recorded one item per file in [tdr/](tdr/README.md), with a number and the
-date it was logged.
+A risk may still happen; a debt is a shortcut already taken. Each debt has its own record in
+`tdr/`, with a number and the date it was logged.
 
 ## Risks
 
@@ -35,3 +34,15 @@ related: [".devbook/architecture/08-crosscutting-concepts.md#one-file-two-hosts"
   host while the checker stays green.
 - **What limits it:** The checker fails on an unmapped Copilot id, and MCP servers are granted
   whole so renamed tools keep working.
+
+## Technical Debt
+
+```meta
+related: [".devbook/architecture/tdr/0001-body-budgets-reported.md", ".devbook/architecture/tdr/0002-tool-ids-in-prose-unchecked.md", ".devbook/architecture/tdr/0003-dashboard-code-copied.md"]
+```
+
+| # | Debt | Severity |
+| --- | --- | --- |
+| [1](tdr/0001-body-budgets-reported.md) | The checker reports an asset over its body budget but does not fail it. | medium |
+| [2](tdr/0002-tool-ids-in-prose-unchecked.md) | The checker never looks for host-specific tool names in an agent's prose. | low |
+| [3](tdr/0003-dashboard-code-copied.md) | Both host plugins carry copies of the dashboard modules, and no check keeps them equal. | medium |
