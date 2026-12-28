@@ -44,10 +44,8 @@ anything under `agents/`, `resources/`, or `skills/`. The `spec-builder` agent o
 
 ### Mandatory Instruction Enforcement
 
-- Always load and apply `../resources/ux-global.md` for all UX design work.
-- For wireframing work, load `../resources/wireframe.md`.
-- For design guideline authoring, load `../resources/design-guidelines.md`.
-- For user flow mapping, load `../resources/user-flow.md`.
+- Always load and apply `../resources/ux-global.md`, and the file the
+  [Responsibilities](#responsibilities) table names for the work.
 
 ### Optional Enhancement — `impeccable:impeccable`
 

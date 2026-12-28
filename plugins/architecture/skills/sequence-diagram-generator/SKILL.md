@@ -20,7 +20,6 @@ description: 'Generate diagrams of runtime scenarios, integration flows, and API
    you could not confirm as an assumption.
 3. With a C4 workspace, follow "With a C4 workspace" in diagram-output.md instead of
    steps 4 and 5.
-4. Draft one `sequenceDiagram` per scenario from the prompt's template, opening with a
-   `%% Scenario:` header line.
+4. Draft one `sequenceDiagram` per scenario from the prompt's template.
 5. Land it in §6 Runtime View, write what goes beside it, and generate the SVG per
    diagram-output.md.

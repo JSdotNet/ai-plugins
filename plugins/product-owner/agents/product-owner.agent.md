@@ -65,10 +65,6 @@ use the `create-github-issue` or `update-github-issue` skills from the `github` 
 - [Write Epic](../skills/write-epic/SKILL.md)
 - [Write Bug](../skills/write-bug/SKILL.md)
 
-### Optional Integrations
-- Jira sync via the `jira` plugin's skills (requires `jira` plugin to be installed).
-- GitHub issue sync via `github` plugin skills (requires `github` plugin to be installed).
-
 ## Operating Principles
 1. Start from outcome. Capture the user goal and expected result before implementation details.
 2. Keep it concise. Prefer short, testable statements and remove non-essential text.

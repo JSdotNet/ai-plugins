@@ -30,7 +30,6 @@ description: Guidelines for aggregate design, entity and value object modelling,
 
 - Name domain events in past tense to describe what happened (for example: `OrderPlaced`, `PaymentReceived`, `InventoryReserved`).
 - Include only the data needed by consumers: aggregate ID and relevant business data.
-- Never include full entity references in domain events. Use IDs and flattened data.
 - Make event handlers idempotent.
 
 ## Domain Service Design

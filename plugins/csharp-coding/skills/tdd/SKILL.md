@@ -26,6 +26,4 @@ Refactoring and committing are not part of the loop.
 **Defects.** Start from a failing test that reproduces the defect through the public
 interface; fix only once it is red.
 
-Good and bad xUnit examples: [tests.md](tests.md).
-
 Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/tdd`, MIT License, © 2026 Matt Pocock.

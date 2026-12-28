@@ -31,7 +31,6 @@ Classify each subdomain to guide investment and design effort:
 
 ## Technology Neutrality
 
-- Domain design artifacts must remain technology-agnostic.
 - Do not reference specific frameworks, databases, or infrastructure in domain model documentation.
 - Technology decisions belong in architecture documentation, not domain design.
 

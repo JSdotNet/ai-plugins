@@ -103,11 +103,9 @@ Rules:
 
 ## Quality Checklist
 
-- Detected stack is reported, and every command used came from detection.
 - UI behavior maps to the acceptance criteria and UX requirements.
 - API integration types match the approved request, response, and error contracts.
 - Reused existing component, hook, and test patterns where possible.
-- Typecheck, lint, test, and build results are all reported.
 - Accessible markup: labelled controls, keyboard reachability, and meaningful roles.
 - No secrets, tokens, or environment-specific URLs hardcoded in frontend source.
 

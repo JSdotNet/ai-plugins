@@ -31,7 +31,7 @@ Generate a comprehensive README.md for this repository by analyzing the document
 
 ## Project Architecture
 - Provide a high-level overview of the architecture
-- Consider including a simple diagram if described in the documentation
+- Include a simple diagram when the documentation describes one
 - Source from the Architecture file
 
 ## Getting Started
@@ -69,9 +69,6 @@ Generate a comprehensive README.md for this repository by analyzing the document
 - Include license information if available
 
 Format the README with proper Markdown, including:
-- Clear headings and subheadings
-- Code blocks where appropriate
-- Lists for better readability
 - Links to other documentation files
 - Badges for build status, version, etc. if information is available
 

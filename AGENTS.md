@@ -12,9 +12,9 @@ files disagree.
 
 ## What this marketplace is not
 
-The staged delivery flows, the shared phases, the pull-request lane, the scheduled entries,
-and the cross-session fan-out that used to ship here continue as `delivery`, `delivery-schedule`,
-and `fleet` in the `jsdotnet` marketplace ([JSdotNet/ai-agent-stack](https://github.com/JSdotNet/ai-agent-stack)),
+The staged delivery flows, the shared phases, the pull-request lane, and the scheduled entries
+that used to ship here continue as `delivery` and `delivery-schedule` in the `jsdotnet-devbook`
+marketplace ([JSdotNet/devbook](https://github.com/JSdotNet/devbook)),
 and the knowledge-folder convention as `devbook` there. A specialist here fills a role or a
 service for that engine and is usable on its own; it never names the engine, and it holds no
 flow control — it does not sequence stages, hold gates, spawn sessions, or delegate. Three host
@@ -97,9 +97,9 @@ drift. The convention is [.agents/rules/README.md](.agents/rules/README.md).
 
 Two sets of files here belong to plugins, not to this repository. The `devbook-*` trios — a
 rule in `.agents/rules/`, its `.claude/rules/` wrapper, its `.github/instructions/` wrapper —
-are devbook's, refreshed by `devbook:update`. The procedure skills under `.agents/skills/`,
-with a wrapper each in `.claude/skills/` and `.github/skills/`, are devbook-procedures', and
-`devbook-procedures:update` refreshes the wrappers and every body still unedited; the body is
+are devbook's, refreshed by `devbook:init`. The procedure skills under `.agents/skills/`,
+with a wrapper each in `.claude/skills/` and `.github/skills/`, are devbook's too, and
+`devbook:init` refreshes the wrappers and every body still unedited; the body is
 the repository's to edit, the wrapper never is. `.devbook/config.json` lists what each owns.
 Never edit a devbook trio or a procedure wrapper here.
 
