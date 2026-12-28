@@ -1,6 +1,6 @@
 ---
 name: tdr-global
-description: What a technical debt record holds, how it is numbered and dated, how it is paid off, and the tdr/ index.
+description: What a technical debt record holds, how it is numbered and dated, how it is paid off, and its row in the section 11 debt table.
 ---
 
 # Technical Debt Records
@@ -21,7 +21,8 @@ not here. A choice that was right is a decision record (`adr-global.md`), not de
   one.
 - The metadata block carries `date`: the day the debt was logged. It never changes when the
   record is edited.
-  A devbook folder also asks for `severity`.
+- The metadata block also carries `severity`: `low`, `medium`, `high`, or `critical`, ranking
+  what the debt costs while it stands.
 - Paid-off debt keeps its record: `## Paid` says when and how it was paid. Never delete one, and
   never write a workflow status into it.
 
@@ -38,8 +39,12 @@ not here. A choice that was right is a decision record (`adr-global.md`), not de
 
 Link the building blocks and chapters it affects through `related`; do not restate them.
 
-## The index
+## The list
 
-`tdr/README.md` carries `index: root` in its metadata and lists every record by number with
-the debt in one line, linked, open items first. Update it in the same change as the record.
-`11-risks-and-technical-debt.md` links to the index for debt and restates nothing.
+The `## Technical Debt` table in `11-risks-and-technical-debt.md` is the only list of records.
+It holds one row per record, by number, paid ones included: a link to the record, the debt in
+one line, and the `severity` copied from the record. Add or change the row in the same change
+as the record. Everything else stays in the record.
+
+Give `tdr/` no index document. Where an earlier release left one, move what it explains into the
+chapter and delete it.

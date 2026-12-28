@@ -16,14 +16,16 @@ Apply [tdr-global.md](../../resources/tdr-global.md) and [prose.md](../../resour
 
 1. Find the records folder: `tdr/` in `.devbook/architecture/` when that exists, else in
    `.devbook/arc42/`, and read that folder's rule; with neither, ask for a path.
-2. Read the `tdr/` index. If a record already covers the item, update it instead of opening a
-   second one.
+2. Read the `## Technical Debt` table in `11-risks-and-technical-debt.md`, and the `tdr/` folder
+   for a record the table misses. If a record already covers the item, update it instead of
+   opening a second one.
 3. New item: take the next number, create `tdr/<NNNN>-<slug>.md` in the contract's shape, and
-   set `date` to today.
+   set `date` to today and `severity` to what the debt costs while it stands.
 4. Paid item: add `## Paid`.
-5. Update the index line, creating the index with `index: root` if it is missing. Leave
-   `11-risks-and-technical-debt.md` linking to the index.
+5. Add or change the record's row in that table, per "The list" in the contract, creating the
+   section or the chapter if it is missing. When the table was missing, add a row for every
+   record in `tdr/`, and retire a leftover index and any link to it per "The list".
 
 ## Output
 
-The changed record and index, and one line naming the record number and what changed.
+The changed record and its section 11 row, and one line naming the record number and what changed.

@@ -52,11 +52,11 @@ copilot plugin uninstall architecture
 ## Output
 
 Writes to `.devbook/architecture/` when the repository has it, else to `.devbook/arc42/` when it has
-that — `NN-name.md` per section, one decision record per concern under `adr/`, with its history
-under `adr/history/` where the folder's rule is `devbook-architecture`, numbered and dated debt
-records under `tdr/`, each folder with an index that sections 9 and 11 link to, and C4,
-deployment, and runtime views in `workspace.dsl` when that file exists — following that folder's
-own structure and metadata rules. Otherwise it asks for a path.
+that — `NN-name.md` per section, one decision record per concern under `adr/`, with an index that
+section 9 links to and its history under `adr/history/` where the folder's rule is
+`devbook-architecture`, numbered and dated debt records under `tdr/`, listed in section 11 with
+their severity, and C4, deployment, and runtime views in `workspace.dsl` when that file exists —
+following that folder's own structure and metadata rules. Otherwise it asks for a path.
 
 ## Relationship To Other Plugins
 
