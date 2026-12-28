@@ -23,6 +23,9 @@ function host(on: On, copied: string[], prompts: string[], isCopied = true) {
     return <Box />
   })
   on('session.start', ($, e) => ({ cwd: e.cwd }))
+  on('session.usage', () => ({
+    value: { startedAt: 0, context: { tokens: 0, window: 200_000, percent: 0 }, rateLimits: [] },
+  }))
   on('command.register', ($, e) => ({ value: { command: e.name } }))
   on('ui.open', () => ({ value: { isPlaced: true as const } }))
   on('ui.close', () => ({ value: undefined }))
