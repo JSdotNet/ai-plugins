@@ -7,7 +7,7 @@ description: 'Create or refine an agent file with correct frontmatter, scope, to
 
 Before drafting, read [create-agent.md](../../resources/create-agent.md): it owns the
 frontmatter, `tools`, `model`, and handoff rules. Why they work that way is in
-[Crosscutting Concepts](../../../../.devbook/arc42/08-crosscutting-concepts.md), which exists
+[Crosscutting Concepts](../../../../.devbook/architecture/08-crosscutting-concepts.md), which exists
 only in the marketplace's own repository; where it is absent, the contract is the source.
 
 ## Inputs

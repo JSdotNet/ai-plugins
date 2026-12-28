@@ -35,7 +35,7 @@ index: create or change it with the `create-architectural-decision-record` skill
 ```
 
 Each decision whose reversal would cost a migration has one record per concern, stating the
-standing choice, why it holds, what was rejected, and its history.
+standing choice, why it holds, and what was rejected.
 
 See [the decision records](adr/README.md).
 ````

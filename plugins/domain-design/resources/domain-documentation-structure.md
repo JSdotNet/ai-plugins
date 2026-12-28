@@ -18,19 +18,20 @@ the wrapper of the same name under `.claude/rules/` or `.github/instructions/`. 
 files, chapters, and metadata. Then look at one existing context for how the rule is applied.
 
 The skills here name an artifact, and the folder rule decides its file. Where the repository also
-has `.devbook/arc42/workspace.dsl`, strategic design lives in that C4 workspace, not in `domain/`:
+has `workspace.dsl` in `.devbook/architecture/`, or in `.devbook/arc42/` without that folder,
+strategic design lives in that C4 workspace, not in `domain/`:
 
 | Artifact in a skill | With the C4 workspace |
 | --- | --- |
 | Bounded context, Service or Module | The `container` or `component` element that hosts it, named in `c4` in its `context.md` |
 | Relationship between contexts | A relationship whose description opens with the pattern: `"ACL: reads the order total"` |
 | Subdomain class | The tag `Core`, `Supporting`, or `Generic` on the element |
-| Context map, subdomain landscape, interaction overview | A view of the workspace, embedded once in an `arc42/` chapter; never Mermaid |
+| Context map, subdomain landscape, interaction overview | A view of the workspace, embedded once in a chapter of that folder; never Mermaid |
 | Flow across contexts | A `dynamic` view, embedded in the runtime view chapter |
 | Flow or lifecycle inside one context | Mermaid, opening the chapter of what moves |
 
-`devbook-arc42.md` holds the rule for the workspace. Never create a `context-map.md` or a
-`flow.md` in a folder whose rule does not name it.
+That folder's rule, `devbook-architecture.md` or `devbook-arc42.md`, covers the
+workspace. Never create a `context-map.md` or a `flow.md` in a folder whose rule does not name it.
 
 ## When It Does Not
 

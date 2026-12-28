@@ -47,7 +47,7 @@ going; the other repository gets a brief it can act on without this conversation
 3. **Markdown read** — every `.md` file read through Read, or `cat`/`sed`/`head`/`Get-Content`
    through a shell, grouped by folder, with token cost and read count.
 4. **Devbook lens**, only when a read file sits under `.devbook/` or carries a fenced `meta`
-   block — grouped by folder (`arc42`, `domain`, `tech`, `design`, `ai`) and chapter address,
+   block — grouped by folder (`architecture` or `arc42`, `domain`, `tech`, `design`, `ai`) and chapter address,
    with a warning when most of a folder loads in one turn and when a `_meta/` file is read.
 
 **Layout.** The pane follows the "Context View Redesign" canvas: a meter with a stacked bar

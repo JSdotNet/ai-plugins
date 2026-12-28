@@ -13,8 +13,8 @@ description: 'Draft, update, or check arc42 sections 1-12, one chapter per secti
 
 ## Workflow
 
-1. Find the target folder: `.devbook/arc42/` when it exists, one `NN-name.md` chapter per
-   section, and read that folder's rule; otherwise ask for a path.
+1. Find the target folder: `.devbook/architecture/` when it exists, else `.devbook/arc42/`, one
+   `NN-name.md` chapter per section, and read that folder's rule; with neither, ask for a path.
 2. Read [arc42-global.md](../../resources/arc42-global.md) and, per target section,
    `../../resources/arc42-section-NN.md`. Each section contract is the one source for that
    section's rules, inputs, and output template.

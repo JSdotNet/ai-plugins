@@ -19,9 +19,9 @@ and the interfaces between them.
 - Refine to Level 2 or 3 only for the complex or critical blocks, and stop above source-code
   detail.
 - Draw Level 1 as C4 Level 2 and a refinement as C4 Level 3 (`c4-diagram-generator`).
-- Where the repository has `.devbook/arc42/building-blocks/`, a block whose whitebox is read
-  on its own gets its own file there, in the shape the folder rule gives. This chapter then
-  links the folder's index and restates nothing about that block.
+- Where the repository's devbook architecture folder has `building-blocks/`, a block whose
+  whitebox is read on its own gets its own file there, in the shape the folder rule gives. This
+  chapter then links the folder's index and restates nothing about that block.
 
 ## Inputs
 

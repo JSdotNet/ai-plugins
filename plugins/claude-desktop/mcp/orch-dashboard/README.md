@@ -209,7 +209,8 @@ rename the session to.
 | Where the run wrote | Prefix |
 | --- | --- |
 | `.devbook/domain/<context>/**` | `domain:<context>` |
-| `.devbook/arc42/**` | `arc42` |
+| `.devbook/architecture/**` | `architecture` |
+| `.devbook/arc42/**`, its name before devbook renamed it | `arc42` |
 | `.devbook/tech/**` | `tech` |
 | `.devbook/design/**` | `design` |
 | `.devbook/ai/**` | `ai` |
@@ -326,6 +327,13 @@ server's and the `copilot-app` extension's — including that a shell call runni
 
 ```bash
 node plugins/claude-desktop/mcp/orch-dashboard/dev/insight-category-test.mjs
+```
+
+`dev/markdown-view-test.mjs` checks that a link in a document cannot inject an attribute or a
+script address, in both copies of the Markdown view:
+
+```bash
+node plugins/claude-desktop/mcp/orch-dashboard/dev/markdown-view-test.mjs
 ```
 
 Set `ORCH_DASHBOARD_TOKEN_LIMIT` to override the context window the gauge is a percentage of,

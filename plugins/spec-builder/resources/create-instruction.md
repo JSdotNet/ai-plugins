@@ -37,8 +37,9 @@ Shared text a skill or an agent reads by path — a rule of the craft, a templat
   `hooks.json` `sessionStart` prompt instead.
 - Name the file for what it governs, and cross-reference a sibling by bare filename.
 - Name only the `.devbook/<folder>/` path when the contract names a devbook folder in the
-  consuming repository — `.devbook/arc42/`, never a root-level `.arc42/` — and defer to that
-  folder's own rule for structure and metadata.
+  consuming repository — `.devbook/domain/`, never a root-level `.domain/` — and defer to that
+  folder's own rule for structure and metadata. The architecture folder is
+  `.devbook/architecture/`, or `.devbook/arc42/` where the repository has no such folder: name both.
 
 ## Either way
 
