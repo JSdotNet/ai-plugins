@@ -20,7 +20,7 @@ Markdown is the format of every asset: agents, skills, contracts, rules, READMEs
 - **Used for** — `*.agent.md` and `SKILL.md` bodies under YAML frontmatter, `resources/`
   contracts, and the rules under `.agents/rules/`.
 - **Why** — both hosts load Markdown with frontmatter:
-  [One File, Two Hosts](../arc42/08-crosscutting-concepts.md#one-file-two-hosts).
+  [One File, Two Hosts](../architecture/08-crosscutting-concepts.md#one-file-two-hosts).
 
 ## Mermaid
 
@@ -35,7 +35,9 @@ Mermaid is the diagram language inside Markdown that the diagram skills emit and
 
 - **Used for** — three things:
   - The architecture and domain-design diagram skills. Their `generate-diagram-svgs.ps1` renders
-    SVGs through the Mermaid CLI (`mmdc`) when it is on the path.
+    SVGs through the Mermaid CLI (`mmdc`) when it is on the path. In a repository with a
+    `.devbook/architecture/workspace.dsl`, the skills draw C4 and context views in that Structurizr
+    workspace instead and keep Mermaid for state machines and flows inside one element.
   - The Mermaid viewer in the orch-dashboard server and the `diagram-canvas` extension, which
     load `mermaid@11` from jsDelivr.
   - The graph in `technology-graph.md`.
@@ -127,6 +129,6 @@ depends-on: [".devbook/tech/shared.md#mcp", ".devbook/tech/tooling.md#nodejs"]
 ```
 
 `@playwright/mcp` is the server the `qa` plugin declared until 0.5.0. The Playwright CLI replaced it:
-[Browser Automation](../arc42/adr/0004-browser-automation.md).
+[Browser Automation](../architecture/adr/0004-browser-automation.md).
 
 - **Used for** — nothing; kept for history.

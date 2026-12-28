@@ -16,7 +16,7 @@ loads every plugin.
 
 - **Used for** — authoring and reviewing assets in worktree sessions, and loading each
   plugin through `.claude-plugin/plugin.json` to confirm it works in Claude.
-- **Why** — one of the two hosts the marketplace serves; `.devbook/arc42/08-crosscutting-concepts.md`
+- **Why** — one of the two hosts the marketplace serves; `.devbook/architecture/08-crosscutting-concepts.md`
   explains how one file serves both.
 
 ## GitHub Copilot
@@ -70,7 +70,8 @@ depends-on: [".devbook/tech/tooling.md#nodejs"]
 GitHub Actions runs CI for this repository.
 
 - **Used for** — three workflows:
-  - `check-assets.yml` runs on every pull request.
+  - `check-assets.yml` runs on a pull request that touches a plugin, a tool, or a rule, and on
+    every push to `main`.
   - `devbook-meta.yml` runs on a devbook change.
   - `auto-merge.yml` merges a pull request that is not a draft once every other check on its
     head commit is green, and deletes its head branch.
@@ -92,18 +93,18 @@ type: tool
 ```meta
 rating: trial
 type: package
-version: "1.46.0"
+version: "1.51.0"
 depends-on: [".devbook/tech/tooling.md#nodejs", ".devbook/tech/tooling.md#claude-code"]
 ```
 
 This plugin is the devbook convention from the `jsdotnet-devbook` marketplace (`JSdotNet/devbook`). It moved
-there from `JSdotNet/ai-agent-stack`. It brings the `arc42/`, `tech/`, and `ai/` folders, their
+there from `JSdotNet/ai-agent-stack`. It brings the `architecture/`, `tech/`, and `ai/` folders, their
 rules, and the checker copied to `.devbook/_tools/`.
 
-- **Used for** — this folder, `.devbook/arc42/`, and `.devbook/ai/`, installed by `devbook:init`
-  on 2026-09-26 and extended to `arc42/` the same day. It is stamped at 1.46.0, contract 47,
+- **Used for** — this folder, `.devbook/architecture/`, and `.devbook/ai/`, installed by `devbook:init`
+  on 2026-09-26 and extended to `architecture/` the same day. It is stamped at 1.51.0, contract 52,
   with the `estimate` procedure recorded under `components.devbook`. The delivery engine is stamped at
-  1.46.0, and `delivery-schedule` records its enabled jobs under `components.schedule`. The engine reads the `phases` maps for `flow-code`
+  1.51.0, and `delivery-schedule` records its enabled jobs under `components.schedule`. The engine reads the `phases` maps for `flow-code`
   and `flow-spec` in `.devbook/config.json`, which replaced `extensions` and `delivery.roles`.
 - **Why** — the marketplace's specialists write devbook chapters in other repositories;
   keeping its own record in the same shape is how the convention gets exercised here.

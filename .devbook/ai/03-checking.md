@@ -73,10 +73,10 @@ date: 2026-09-26
 ```
 
 `node .devbook/_tools/devbook-meta/build.mjs --check` validates every `meta` block and reference
-in `.devbook/arc42/`, `.devbook/tech/`, and `.devbook/ai/`, and `devbook-meta.yml` runs it on a
+in `.devbook/architecture/`, `.devbook/tech/`, and `.devbook/ai/`, and `devbook-meta.yml` runs it on a
 devbook change.
 
-- **Used for** — the chapters in this folder, `tech/`, and `arc42/`, written by agent sessions.
+- **Used for** — the chapters in this folder, `tech/`, and `architecture/`, written by agent sessions.
 - **Adopted by** — the session that installed devbook here on 2026-09-26; since 2026-09-27
   `AGENTS.md` requires it beside `check-assets.mjs` before every commit.
 - **Evidence** — it passed on the install.

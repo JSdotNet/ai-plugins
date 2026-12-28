@@ -95,7 +95,7 @@ ai-plugins
 |  |- rules/                    path-scoped rules, one copy each; devbook-* are devbook's
 |  \- skills/                   procedure skills (estimate), devbook-procedures'
 |- .devbook/
-|  |- arc42/                    architecture: decisions, building blocks, dual-host model
+|  |- architecture/             architecture: decisions, building blocks, dual-host model
 |  |- tech/                     the technology graph
 |  |- ai/                       how this repository is built with AI
 |  |- _tools/                   devbook-meta and devbook-tech, devbook's
@@ -130,7 +130,7 @@ the keys it does not know. There is no generator: every file is hand-authored, a
 one copy possible — no `model` pins, one tools list with Copilot ids first and the Claude
 names `tools/tool-map.json` derives from them, no host-specific tool names in prose, a
 `sessionStart` prompt hook twinned by a Claude command hook plus sidecar — are in
-[.devbook/arc42/08-crosscutting-concepts.md](.devbook/arc42/08-crosscutting-concepts.md).
+[.devbook/architecture/08-crosscutting-concepts.md](.devbook/architecture/08-crosscutting-concepts.md).
 
 ## Working on the repository
 
@@ -171,7 +171,7 @@ devbook installs; the convention is
 - [copilot-plugins.md](copilot-plugins.md) — plugin table with versions and install strings
 - [docs/copilot/copilot-skills.md](docs/copilot/copilot-skills.md) — skill inventory
 - [docs/copilot/copilot-reference.md](docs/copilot/copilot-reference.md) — Copilot CLI reference
-- [.devbook/arc42/08-crosscutting-concepts.md](.devbook/arc42/08-crosscutting-concepts.md) — how one file serves both hosts
+- [.devbook/architecture/08-crosscutting-concepts.md](.devbook/architecture/08-crosscutting-concepts.md) — how one file serves both hosts
 - [AGENTS.md](AGENTS.md) — standing rules
 
 ## License

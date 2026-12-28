@@ -24,9 +24,9 @@ handoff briefs and the `/context-view` pane), and `copilot-app` (`update-open-se
 
 ## Validating a change
 
-Before changing a plugin, read the chapters the change touches: `.devbook/arc42/adr/` for why
-the marketplace works the way it does, `.devbook/arc42/building-blocks/` for what a plugin
-owns, and `.devbook/arc42/08-crosscutting-concepts.md` for the vocabulary every plugin shares.
+Before changing a plugin, read the chapters the change touches: `.devbook/architecture/adr/` for why
+the marketplace works the way it does, `.devbook/architecture/building-blocks/` for what a plugin
+owns, and `.devbook/architecture/08-crosscutting-concepts.md` for the vocabulary every plugin shares.
 A chapter and the repository never stay silently apart: a change that makes a chapter untrue
 updates the chapter in the same pull request, or says in the pull request why it does not.
 
@@ -52,8 +52,8 @@ pull requests.
 - Commit after every change, one logical change per commit.
 - Leave nothing uncommitted when handing back.
 - Never push and never open a pull request until asked. One
-  exception: a `flow-*` run pushes its own branch and opens a **draft** at Personal Validation,
-  before asking. Nothing is marked ready for review or merged until the person approves there.
+  exception: a `flow-*` run pushes its own branch and opens a **draft** once Build & Test passes,
+  before asking. Nothing is marked ready for review or merged until the person approves at Personal Validation.
 
 ## Plugin layout
 
@@ -105,7 +105,7 @@ Never edit a devbook trio or a procedure wrapper here.
 
 Read the matching `plugins/spec-builder/resources/create-*.md` contract before authoring an
 asset of that type; `plugins/spec-builder/resources/spec-conciseness.md` holds the body
-budgets. `.devbook/arc42/08-crosscutting-concepts.md` explains how one file serves both hosts.
+budgets. `.devbook/architecture/08-crosscutting-concepts.md` explains how one file serves both hosts.
 
 ## Writing
 
@@ -139,9 +139,14 @@ task-scoped context, never baseline context: load the chapters a task names, wal
 
 | Folder | Holds | Rules |
 | --- | --- | --- |
-| `.devbook/arc42/` | Structure, decisions, and technical debt | `devbook-arc42.md` |
+| `.devbook/architecture/` | Structure, decisions, and technical debt | `devbook-architecture.md` |
 | `.devbook/tech/` | The technology graph and its ratings | `devbook-tech.md` |
 | `.devbook/ai/` | How the team works with AI, stage by stage; it records a way of working and never instructs one | `devbook-ai.md` |
+
+Never edit a `devbook-*` rule, its wrappers in `.claude/rules/` and `.github/instructions/`, or
+anything under `.devbook/_tools/`: `devbook:init` installs them, and the check fails on an edited
+one. Put a rule of this repository's own in its own file under `.agents/rules/`, and a fix every
+repository needs in the devbook plugin.
 
 Every chapter carries a fenced `meta` block; write it in the same change as the content,
 per `devbook-chapter-metadata.md`.
