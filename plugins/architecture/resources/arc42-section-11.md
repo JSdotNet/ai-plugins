@@ -1,11 +1,11 @@
 ---
 name: arc42-section-11
-description: What arc42 section 11, Risks and Technical Debt, holds — a prioritized risk register and a link to the tdr/ index, never the debt itself — its inputs, and its output template.
+description: What arc42 section 11, Risks and Technical Debt, holds — a prioritized risk register and a table with one row per technical debt record — its inputs, and its output template.
 ---
 
 # arc42 Section 11: Risks and Technical Debt
 
-Section 11 makes the known risks visible and points at the technical debt records.
+Section 11 makes the known risks visible and lists the technical debt records.
 
 ## Rules
 
@@ -13,12 +13,11 @@ Section 11 makes the known risks visible and points at the technical debt record
   contingency, owner, and review date.
 - Prioritize with the risk matrix (probability × impact) rather than marking everything
   critical.
-- Link to the `tdr/` index for technical debt and restate no debt item — no register table,
-  impact, plan, or status. Each item is a numbered, dated record defined by `tdr-global.md`;
-  log a new one with the `create-technical-debt-record` skill.
+- List every debt record in the `## Technical Debt` table, one row each, per "The list" in
+  `tdr-global.md`. Log a new one with the `create-technical-debt-record` skill.
 - Keep probability and impact specific enough to compare, and refresh the assessment on its
   review dates.
-- Lean: the register table with a one-line mitigation per risk, and the index link.
+- Lean: the register table with a one-line mitigation per risk, and the debt table.
 
 - Probability: Very Low < 10%, Low 10–30%, Medium 30–60%, High 60–90%, Very High > 90%.
 - Impact: Low, a minor inconvenience; Medium, noticeable; High, significant disruption;
@@ -51,7 +50,9 @@ impact, the mitigation plans, and the path to `tdr/`.
 
 ## Technical Debt
 
-See [the technical debt records](tdr/README.md).
+| # | Debt | Severity |
+| --- | --- | --- |
+| [7](tdr/0007-no-retry-budget.md) | <The debt in one line> | <medium> |
 ```
 
 Status is one of New, Under Observation, Mitigated, Occurred, Closed.

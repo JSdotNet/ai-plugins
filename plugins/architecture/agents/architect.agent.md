@@ -46,8 +46,8 @@ change customization assets — `*.agent.md`, `SKILL.md`, `*.prompt.md`, or anyt
 
 - Read the existing chapters and the code before proposing anything.
 - Mark an unconfirmed fact as an assumption; never settle it by invention.
-- State each fact in one place and link to it. Sections 9 and 11 link to the `adr/` and `tdr/`
-  indexes and restate no record.
+- State each fact in one place and link to it. Section 9 links to the `adr/` index, section 11
+  lists each debt record in one row, and neither restates a record.
 - A decision record holds a choice whose reversal costs a migration. Naming, folder layout, and
   process are not records.
 - Keep one record per concern, always describing the standing choice. A new decision rewrites

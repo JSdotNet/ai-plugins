@@ -47,6 +47,6 @@ Reconcile these on every change, and report each mismatch you cannot settle:
 - The external interfaces and the system boundary in 3 match Level 1 in 5.
 - The participants in 6 and the hosted components in 7 are the building blocks of 5.
 - A goal or scenario that cannot be met, or a constraint that conflicts, is a risk in 11.
-- Section 9 links the `adr/` index and section 11 links the `tdr/` index; neither restates a
-  record.
+- Section 9 links the `adr/` index and restates no record. Section 11 lists every debt record
+  in one row, its severity matching the record's.
 - The terms in 12 match the ubiquitous language of the domain model where one exists.
