@@ -132,5 +132,4 @@ depends-on: [".devbook/tech/tooling.md#claude-code", ".devbook/tech/tooling.md#b
 
 This plugin turns a Backlog plan into prompts and runs a pasted entry.
 
-- **Used for** — `import-plan` writes a plan, and `run-plan-item` runs one item in a session
-  after checking whether it has already landed.
+- **Used for** — `import-plan` writes a plan, and `run-plan-item` runs one item.
