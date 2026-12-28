@@ -5,7 +5,7 @@ workspace "ai-plugins" {
     model {
         maintainer = person "Maintainer" "Authors every asset and installs the plugins in their own repositories."
 
-        marketplace = softwareSystem "jsdotnet-ai-plugins" "The plugin marketplace: specialists, trackers, host plugins, and the checks that hold them." {
+        marketplace = softwareSystem "jsdotnet-ai-plugins" "The plugin marketplace: specialists, a tracker, and the checks that hold them." {
             group "Specialists" {
                 architecture = container "architecture" "arc42 chapters, decision and debt records, and C4 and runtime diagrams."
                 csharpCoding = container "csharp-coding" "C# .NET implementation, tests, review, and runtime packages."
@@ -39,43 +39,6 @@ workspace "ai-plugins" {
             }
             group "Trackers" {
                 github = container "github" "Issue sync, pull requests, Actions workflows, and Dependabot."
-                jira = container "jira" "Jira issues from approved Markdown backlog artifacts."
-            }
-            group "Host plugins" {
-                claudeDesktop = container "claude-desktop" "The run dashboard and viewers as an MCP server, and Claude session skills." {
-                    mcpServer = component "mcp-server.mjs" "The MCP tools, the HTTP server, and the ui:// resources."
-                    state = component "state.mjs" "Resolves the state directory outside the repository."
-                    store = component "store.mjs" "Keeps one JSON file per run."
-                    telemetryHook = component "telemetry-hook.mjs" "Records Claude Code hook events as tool activity on the run."
-                    insight = component "insight.mjs" "Summarizes a run's recorded activity and context use."
-                    render = component "render.mjs and views" "The dashboard shell and the diagram and document pages."
-                    appBridge = component "app-bridge.js" "The MCP Apps bridge."
-                    report = component "report.mjs" "Markdown and HTML reports of a run."
-                    sessionTitle = component "session-title.mjs" "Derives a session title from where a run's output landed."
-                    idle = component "idle.mjs" "Stamps an abandoned run idle."
-                }
-                claudeDesktopMods = container "claude-desktop-mods" "Claude Code function hooks: handoff briefs, the context view, and the account bar."
-                copilotApp = container "copilot-app" "The same viewers as Copilot canvas extensions, and session upkeep." {
-                    group "orch-dashboard" {
-                        dashboardExtension = component "orch-dashboard extension.mjs" "Registers the canvas and its actions and serves the panel."
-                        dashboardStore = component "store.mjs" "Keeps one JSON file per run."
-                        dashboardInsight = component "insight.mjs" "Turns session events into per-stage activity and the context gauge."
-                        dashboardRender = component "render.mjs" "The dashboard shell."
-                        dashboardReport = component "report.mjs" "Markdown and HTML reports of a run."
-                    }
-                    group "diagram-canvas" {
-                        diagramExtension = component "diagram-canvas extension.mjs" "Registers the Mermaid canvas and its actions."
-                        diagramPage = component "mermaid.html" "The page that renders a Mermaid diagram."
-                    }
-                    group "markdown-canvas" {
-                        markdownExtension = component "markdown-canvas extension.mjs" "Registers the Markdown canvas and its actions."
-                        markdownPage = component "markdown.html" "The page that renders a Markdown document."
-                    }
-                }
-            }
-            group "Convention and project" {
-                wipConvention = container "wip-convention" "The .wip/ work-in-progress layout other plugins write to."
-                fincent = container "fincent" "One project's story review, estimation, review, sprint, and demo workflows."
             }
             tools = container "Repository tools" "check-assets.mjs, tool-map.json, and bump-version.mjs."
         }
@@ -96,7 +59,7 @@ workspace "ai-plugins" {
         claude -> marketplace "Loads"
         engine -> marketplace "Consults a specialist by role"
         marketplace -> devbook "Writes chapters to its rules through the specialists"
-        marketplace -> gitHub "Syncs issues through the tracker plugins"
+        marketplace -> gitHub "Syncs issues through the github plugin"
         gitHub -> marketplace "Runs check-assets on every pull request"
 
         marketplace.tools -> marketplace.architecture "Checks"
@@ -111,12 +74,6 @@ workspace "ai-plugins" {
         marketplace.tools -> marketplace.specBuilder "Checks"
         marketplace.tools -> marketplace.aikido "Checks"
         marketplace.tools -> marketplace.github "Checks"
-        marketplace.tools -> marketplace.jira "Checks"
-        marketplace.tools -> marketplace.claudeDesktop "Checks"
-        marketplace.tools -> marketplace.claudeDesktopMods "Checks"
-        marketplace.tools -> marketplace.copilotApp "Checks"
-        marketplace.tools -> marketplace.wipConvention "Checks"
-        marketplace.tools -> marketplace.fincent "Checks"
 
         marketplace.qa.qaAgent -> marketplace.qa.aspireRun "Runs"
         marketplace.qa.qaAgent -> marketplace.qa.deployed "Runs"
@@ -133,29 +90,6 @@ workspace "ai-plugins" {
         marketplace.qa.logMonitor -> aspireCli "Reads logs and traces with" "Shell"
         marketplace.qa.logMonitor -> aspireMcp "Falls back to, without a shell," "MCP"
         marketplace.qa.validation -> playwrightCli "Drives the browser with" "Shell"
-
-        marketplace.claudeDesktop.telemetryHook -> marketplace.claudeDesktop.state "Reads and writes the active run in"
-        marketplace.claudeDesktop.telemetryHook -> marketplace.claudeDesktop.store "Reads and writes runs in"
-        marketplace.claudeDesktop.telemetryHook -> marketplace.claudeDesktop.idle "Stamps idle runs with"
-        marketplace.claudeDesktop.telemetryHook -> marketplace.claudeDesktop.sessionTitle "Records output destinations with"
-        marketplace.claudeDesktop.mcpServer -> marketplace.claudeDesktop.state "Reads and writes the active run in"
-        marketplace.claudeDesktop.mcpServer -> marketplace.claudeDesktop.store "Reads and writes runs in"
-        marketplace.claudeDesktop.mcpServer -> marketplace.claudeDesktop.insight "Summarizes activity with"
-        marketplace.claudeDesktop.mcpServer -> marketplace.claudeDesktop.render "Renders pages with"
-        marketplace.claudeDesktop.mcpServer -> marketplace.claudeDesktop.report "Exports reports with"
-        marketplace.claudeDesktop.mcpServer -> marketplace.claudeDesktop.sessionTitle "Titles sessions with"
-        marketplace.claudeDesktop.mcpServer -> marketplace.claudeDesktop.idle "Stamps idle runs with"
-        marketplace.claudeDesktop.mcpServer -> marketplace.claudeDesktop.appBridge "Injects into inline pages"
-        marketplace.claudeDesktop.report -> marketplace.claudeDesktop.insight "Reads activity from"
-        marketplace.claudeDesktop.insight -> marketplace.claudeDesktop.idle "Reads an idle run's end time from"
-
-        marketplace.copilotApp.dashboardExtension -> marketplace.copilotApp.dashboardStore "Stores runs in"
-        marketplace.copilotApp.dashboardExtension -> marketplace.copilotApp.dashboardInsight "Hands session events to"
-        marketplace.copilotApp.dashboardExtension -> marketplace.copilotApp.dashboardRender "Renders the panel with"
-        marketplace.copilotApp.dashboardExtension -> marketplace.copilotApp.dashboardReport "Exports reports with"
-        marketplace.copilotApp.dashboardReport -> marketplace.copilotApp.dashboardInsight "Reads activity from"
-        marketplace.copilotApp.diagramExtension -> marketplace.copilotApp.diagramPage "Serves"
-        marketplace.copilotApp.markdownExtension -> marketplace.copilotApp.markdownPage "Serves"
 
         marketplace.specBuilder.agent -> marketplace.specBuilder.createSkills "Dispatches"
         marketplace.specBuilder.agent -> marketplace.specBuilder.canvasContract "Reads"
@@ -174,21 +108,11 @@ workspace "ai-plugins" {
         }
 
         container marketplace "plugins" "One container per plugin, grouped by kind, and the tools that check them." {
-            include marketplace.architecture marketplace.csharpCoding marketplace.reactCoding marketplace.qa marketplace.domainDesign marketplace.uxDesign marketplace.documentation marketplace.productOwner marketplace.review marketplace.specBuilder marketplace.aikido marketplace.github marketplace.jira marketplace.claudeDesktop marketplace.claudeDesktopMods marketplace.copilotApp marketplace.wipConvention marketplace.fincent marketplace.tools
+            include marketplace.architecture marketplace.csharpCoding marketplace.reactCoding marketplace.qa marketplace.domainDesign marketplace.uxDesign marketplace.documentation marketplace.productOwner marketplace.review marketplace.specBuilder marketplace.aikido marketplace.github marketplace.tools
             autolayout tb
         }
 
         component marketplace.qa "qa-structure" "The qa agents, the skills they run, and the tools those reach." {
-            include *
-            autolayout lr
-        }
-
-        component marketplace.claudeDesktop "claude-desktop-structure" "The parts of the orch-dashboard MCP server and its hooks." {
-            include *
-            autolayout lr
-        }
-
-        component marketplace.copilotApp "copilot-app-structure" "The three canvas extensions and their parts." {
             include *
             autolayout lr
         }

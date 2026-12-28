@@ -27,8 +27,8 @@ Code and GitHub Copilot, so there is no generator step.
   on 2026-08-15; the generator was removed on 2026-09-14.
 - **Evidence** — "Make Copilot plugins load in Claude Code from a single source" (2026-08-15) and
   "no generated sync layer — hand-author both manifests, check instead" (2026-09-14).
-- **Limits** — a Copilot-only surface, such as the `copilot-app` canvases, is exercised in
-  Copilot alone.
+- **Limits** — a surface only one host has, such as a Claude function hook, is exercised in
+  that host alone.
 
 ## spec-builder Create Skills
 

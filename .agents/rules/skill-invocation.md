@@ -27,11 +27,8 @@ Model-invoked, and must stay so:
 - `create-*` — dispatched by the `spec-builder`, `architecture:architect`, `documentation:profile`, and `product-owner` agents. `spec-builder.agent.md` says "Apply the changes using the matching `create-*` skill"; `architect.agent.md` says "Use skill `create-architectural-decision-record`". Marking these user-invoked breaks those agents.
 - `write-*` in `product-owner` — listed under **Available Skills** in `product-owner.agent.md`, which is the agent's own core job.
 - Every unprefixed discipline skill (`tdd`, `code-review`, `refactor`, `aspire`, and their siblings) — these exist to be pulled in mid-task.
-- The host plugins' own skills (`claude-desktop`'s `start`, `session-handoff`, `create-pull-request`; `copilot-app`'s `update-open-sessions`) — a flow from another marketplace reaches them by name.
 
-User-invoked, with `disable-model-invocation: true`:
-
-- `fincent`'s `automation-*` — human-started Jira sweeps. Never fired mid-task, and their bodies describe no unattended or scheduled branch: the interactive lane is the only lane, so the flag blocks nothing and keeps sweeps that write reports from firing unasked.
+No skill is user-invoked today.
 
 When adding a skill to one of these families, follow the family. When adding a skill outside them, apply the test above and say which way it went in the pull request description.
 
@@ -58,8 +55,8 @@ This is the one sanctioned exception to the "stick to `name` and `description`" 
 
 ## Validation Checklist
 
-- [ ] Every `automation-*` and `from-spec-*` skill sets `disable-model-invocation: true`.
-- [ ] No `create-*`, `product-owner:write-*`, or `to-spec-*` skill sets it, and no skill a host plugin's flow reaches by name.
+- [ ] Every `from-spec-*` skill sets `disable-model-invocation: true`.
+- [ ] No `create-*`, `product-owner:write-*`, or `to-spec-*` skill sets it.
 - [ ] No user-invoked skill body describes a scheduled, unattended, or dispatched-worker run — the flag blocks all three. Skills in a Copilot-only plugin are exempt, because the flag is inert there.
 - [ ] Every user-invoked description is one line with no `Use when:` or `DO NOT USE FOR:` clause.
 - [ ] No skill referenced by name from an agent, a hook prompt, or another skill is user-invoked.

@@ -45,4 +45,4 @@ related: [".devbook/architecture/tdr/0001-body-budgets-reported.md", ".devbook/a
 | --- | --- | --- |
 | [1](tdr/0001-body-budgets-reported.md) | The checker reports an asset over its body budget but does not fail it. | medium |
 | [2](tdr/0002-tool-ids-in-prose-unchecked.md) | The checker never looks for host-specific tool names in an agent's prose. | low |
-| [3](tdr/0003-dashboard-code-copied.md) | Both host plugins carry copies of the dashboard modules, and no check keeps them equal. | medium |
+| [3](tdr/0003-dashboard-code-copied.md) | Resolved: both host plugins carried copies of the dashboard modules; both are removed. | medium |

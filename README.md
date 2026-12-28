@@ -2,8 +2,8 @@
 
 The `jsdotnet-ai-plugins` plugin marketplace for Claude Code and GitHub Copilot: the specialist
 agents, skills, and contracts that fill the roles a delivery flow consults — architecture,
-coding, QA, domain, UX, documentation, product, security — plus three host plugins and the issue
-trackers. Every asset is authored once and loaded by both hosts.
+coding, QA, domain, UX, documentation, product, security — plus the GitHub issue tracker. Every
+asset is authored once and loaded by both hosts.
 
 The flows themselves live elsewhere. Staged delivery, the pull-request lane, scheduled runs,
 and the knowledge-folder convention ship as `delivery`, `delivery-schedule`, and `devbook` in
@@ -27,12 +27,6 @@ hold gates, spawn sessions, or delegate.
 | `spec-builder` | specialist | Authoring agents, instructions, skills, plugins, and workflows |
 | `aikido` | specialist | Aikido Security scanning, triage, and fixes |
 | `github` | tracker | Issue sync, pull requests, Actions CI/CD, Dependabot |
-| `jira` | tracker | Jira issues from approved Markdown backlog artifacts |
-| `claude-desktop` | host | `orch-dashboard` MCP server plus `start`, `session-handoff`, `create-pull-request` |
-| `claude-desktop-mods` | host | Claude Code function-hook mods: `/handoff-to` cross-repository briefs and the `/context-view` pane with its status line entry |
-| `copilot-app` | host | `update-open-sessions` plus three canvas extensions |
-| `wip-convention` | convention | Shared `.wip` work-in-progress artifact layout |
-| `fincent` | project | Fincent story review, estimation, PR review, sprint and demo reporting |
 
 Versions, install strings, and change notes per plugin are in
 [copilot-plugins.md](copilot-plugins.md); the skill inventory is in
@@ -64,27 +58,6 @@ copilot plugin install JSdotNet/ai-plugins:plugins/architecture
 `copilot plugin update architecture` refreshes an installed plugin and `copilot plugin list`
 shows what is available.
 
-### Host plugins
-
-`claude-desktop` is the Claude side. In Claude Code it installs like any other plugin. In Claude
-Desktop its dashboard renders inline in the conversation as an MCP App; build the bundle with
-`pwsh ./scripts/Build-DesktopExtension.ps1`, which writes `dist/orch-dashboard-<version>.mcpb`.
-Both paths are in [plugins/claude-desktop/README.md](plugins/claude-desktop/README.md).
-
-`copilot-app` is the Copilot side. Its canvas extensions under `plugins/copilot-app/extensions/`
-add side-panel surfaces a flow opens on behalf of the content plugins — `diagram-canvas`
-(Mermaid), `markdown-canvas` (Markdown preview), and `orch-dashboard` (run progress). No content
-plugin depends on them. `diagram-canvas` and `markdown-canvas` install on their own:
-
-```bash
-copilot plugin install JSdotNet/ai-plugins:plugins/copilot-app/extensions/diagram-canvas
-```
-
-`orch-dashboard` has no plugin manifest and installs through the app extension installer from
-`https://github.com/JSdotNet/ai-plugins/tree/main/plugins/copilot-app/extensions/orch-dashboard`;
-address it by the full provider id `plugin:copilot-app:orch-dashboard`, and if duplicate
-providers are reported, remove stale user-scope copies from `%USERPROFILE%\.copilot\extensions`.
-
 ## Repository layout
 
 ```text
@@ -111,7 +84,7 @@ ai-plugins
 |- plugins/<name>/              one folder per plugin, each installable on its own
 |- docs/copilot/                Copilot reference and inventories
 |- tools/                       check-assets.mjs, bump-version.mjs, tool-map.json
-|- scripts/                     Build-DesktopExtension.ps1, generate-diagram-svgs.ps1
+|- scripts/                     generate-diagram-svgs.ps1
 \- copilot-plugins.md           the plugin table
 ```
 

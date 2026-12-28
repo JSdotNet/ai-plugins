@@ -31,15 +31,13 @@ version: "11"
 depends-on: [".devbook/tech/shared.md#markdown"]
 ```
 
-Mermaid is the diagram language inside Markdown that the diagram skills emit and the viewers render.
+Mermaid is the diagram language inside Markdown that the diagram skills emit.
 
-- **Used for** — three things:
+- **Used for** — two things:
   - The architecture and domain-design diagram skills. Their `generate-diagram-svgs.ps1` renders
     SVGs through the Mermaid CLI (`mmdc`) when it is on the path. In a repository with a
     `.devbook/architecture/workspace.dsl`, the skills draw C4 and context views in that Structurizr
     workspace instead and keep Mermaid for state machines and flows inside one element.
-  - The Mermaid viewer in the orch-dashboard server and the `diagram-canvas` extension, which
-    load `mermaid@11` from jsDelivr.
   - The graph in `technology-graph.md`.
 
 ## MCP
@@ -51,15 +49,14 @@ type: protocol
 
 The Model Context Protocol is the way a plugin puts a tool server in front of either host.
 
-- **Used for** — `mcpServers` in `plugins/claude-desktop/.claude-plugin/plugin.json` and in
-  both manifests of `plugins/qa`.
+- **Used for** — `mcpServers` in both manifests of `plugins/qa`.
 - **Why** — both hosts start a declared stdio server from the plugin manifest, so one
   declaration serves both.
 
 ## MCP Apps
 
 ```meta
-rating: trial
+rating: retired
 type: protocol
 depends-on: [".devbook/tech/shared.md#mcp"]
 ```
@@ -67,9 +64,8 @@ depends-on: [".devbook/tech/shared.md#mcp"]
 MCP Apps is the MCP extension that lets a server return an interactive page as a `ui://` resource,
 rendered inline by the host.
 
-- **Used for** — the orch-dashboard server's dashboard, diagram, and document views.
-  `app-bridge.js` speaks the 2026-01-26 postMessage protocol, so the pages stay byte-identical
-  to the Copilot canvas versions.
+- **Used for** — nothing; kept for history. The `claude-desktop` plugin's dashboard used it
+  until that plugin was removed.
 
 ## Aspire CLI
 
@@ -85,8 +81,7 @@ for it. A skill stops when `aspire --version` does not answer.
 - **Used for** — the `qa` agents start the application under test with `aspire start`. They
   read it with `aspire describe` for health and endpoints, `aspire logs` for console and
   browser logs, and `aspire otel logs` and `aspire otel traces`. The `csharp-coding` skills
-  read a running app the same way. The `claude-desktop` `start` skill starts an AppHost with
-  `aspire start`, waits with `aspire wait`, and reads the front-end URL from `aspire describe`.
+  read a running app the same way.
 - **Why** — the CLI is the route Aspire 17 gives agents with a shell. For every other command,
   the skills defer to the `aspire` skill that `aspire agent init --skills aspire` installs.
 
@@ -102,8 +97,7 @@ This is the MCP server the Aspire CLI starts with `aspire agent mcp`. The `qa` p
 it in both manifests.
 
 - **Used for** — the fallback for a host without a shell. The `qa` agents read resources,
-  logs, and traces of the application under test through it. The `claude-desktop` `start`
-  skill reads readiness and the URL through one the session already has. Nothing new uses it.
+  logs, and traces of the application under test through it. Nothing new uses it.
 
 ## Playwright CLI
 

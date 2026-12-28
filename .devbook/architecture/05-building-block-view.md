@@ -11,7 +11,6 @@ reaches nothing in another plugin except through a declared dependency. The bloc
 by kind, because the kind decides what a block may hold:
 
 - **Specialist:** fills a role and holds no flow control.
-- **Host plugin:** builds on one host's rendering surface and ships one manifest.
 - **Tracker:** talks to an external issue system.
 
 Every block shares one shape, described in
@@ -52,36 +51,3 @@ related: [".devbook/architecture/adr/0005-flow-control.md"]
 | Block | Responsibility | Exposes |
 | --- | --- | --- |
 | `github` | Issue sync, pull requests, Actions workflows, Dependabot | 4 skills |
-| `jira` | Jira issues from approved Markdown backlog artifacts | 2 skills |
-
-## Host Plugins
-
-```meta
-related: [".devbook/architecture/tdr/0003-dashboard-code-copied.md"]
-```
-
-| Block | Manifest | Responsibility | Exposes |
-| --- | --- | --- | --- |
-| [`claude-desktop`](building-blocks/claude-desktop.md) | Claude | The run dashboard, diagram, and document viewers as an MCP server, plus the session skills | `orch-dashboard` MCP server; skills `start`, `session-handoff`, `create-pull-request`; telemetry hooks |
-| `claude-desktop-mods` | Claude | Claude Code function hooks, kept apart from `claude-desktop` so each installs alone | `/handoff-to`, `/context-view`, and an account bar |
-| [`copilot-app`](building-blocks/copilot-app.md) | Copilot | The same viewers as Copilot canvas extensions, plus session upkeep | extensions `orch-dashboard`, `diagram-canvas`, `markdown-canvas`; skill `update-open-sessions` |
-
-`claude-desktop-mods` registers everything it exposes from the one hooks module `modules` names:
-
-- **`/handoff-to`:** a band that copies a cross-repository handoff brief from a reply, and a
-  pane that shows it.
-- **`/context-view`:** a pane of what fills the context, and its status line entry.
-- **Account bar:** a bar above the prompt with the signed-in account and the weekly usage limit.
-
-`claude-desktop` and `copilot-app` carry the same run model on different transports. Their
-shared modules are copied rather than shared: [TDR 3](tdr/0003-dashboard-code-copied.md).
-
-## Convention and Project
-
-```meta
-```
-
-| Block | Responsibility | Exposes |
-| --- | --- | --- |
-| `wip-convention` | The `.wip/` work-in-progress artifact layout other plugins write to | 1 skill; `resources/wip-*.md` contracts |
-| `fincent` | One project's story review, estimation, PR review, sprint, and demo workflows | 16 skills |

@@ -2,7 +2,7 @@
 
 A plugin marketplace named `jsdotnet-ai-plugins`: the specialist agents, skills, and contracts
 that fill the roles a delivery flow consults — architecture, coding, QA, domain, UX, docs,
-product, security — plus the three host plugins and the trackers. One folder per plugin under
+product, security — plus the `github` tracker. One folder per plugin under
 `plugins/`, each installable on its own.
 
 Assets are authored once and loaded by both GitHub Copilot and Claude Code — both hosts ignore
@@ -17,10 +17,7 @@ that used to ship here continue as `delivery` and `delivery-schedule` in the `js
 marketplace ([JSdotNet/devbook](https://github.com/JSdotNet/devbook)),
 and the knowledge-folder convention as `devbook` there. A specialist here fills a role or a
 service for that engine and is usable on its own; it never names the engine, and it holds no
-flow control — it does not sequence stages, hold gates, spawn sessions, or delegate. Three host
-plugins remain: `claude-desktop` (an MCP dashboard, `start`, `session-handoff`,
-`create-pull-request`), `claude-desktop-mods` (Claude Code function hooks: cross-repository
-handoff briefs and the `/context-view` pane), and `copilot-app` (`update-open-sessions` and three canvases).
+flow control — it does not sequence stages, hold gates, spawn sessions, or delegate.
 
 ## Validating a change
 
@@ -69,8 +66,6 @@ plugins/<name>/
   hooks/                          Claude hooks; a sessionStart prompt's twin is a command hook plus its sidecar;
                                   a function-hook module (.ts, under modules) is Claude-only
   types/, tests/                  a function-hook module's state contract and its claude plugin tests
-  mcp/<server>/                   an MCP server, declared under mcpServers (claude-desktop)
-  extensions/<name>/              a Copilot canvas extension (copilot-app)
   scripts/                        executables a skill runs from the plugin itself
   README.md                       what the plugin is. Every plugin has one
 ```

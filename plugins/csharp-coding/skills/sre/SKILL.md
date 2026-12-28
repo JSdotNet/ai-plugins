@@ -38,5 +38,4 @@ cover.
 duration), what (errors, endpoints, users), where (service, dependency, region), why (trace
 id, root cause), and the fix (mitigation, remediation). Write one runbook per alert from
 [../../resources/runbook-template.md](../../resources/runbook-template.md), every section
-filled, at `.wip/runbooks/<service-name>/<alert-name>.md` — placed and named by
-`wip-convention:wip-align` instead when that plugin is installed.
+filled, at `.wip/runbooks/<service-name>/<alert-name>.md`.

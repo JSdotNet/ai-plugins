@@ -9,8 +9,7 @@ installs on its own, in GitHub Copilot and in Claude Code alike. The marketplace
 
 - **Specialists:** agents, skills, and contracts that fill the roles a delivery flow consults.
   The roles are architecture, coding, QA, domain, UX, documentation, product, and security.
-- **Host plugins:** three plugins, each built on one host.
-- **Trackers:** the plugins for the issue trackers.
+- **Tracker:** `github`, the plugin for the issue tracker.
 
 The delivery flows themselves are not built here. They ship as `delivery` and
 `delivery-schedule` in the `jsdotnet-devbook` marketplace (`JSdotNet/devbook`), beside the
