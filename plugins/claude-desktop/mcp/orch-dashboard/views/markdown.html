@@ -75,7 +75,14 @@
 
   // --- Minimal, dependency-free Markdown -> HTML renderer -----------------
   function escapeHtml(s) {
-    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  // A document is untrusted: only these schemes, or a target without one, become a link.
+  function isSafeLinkTarget(target) {
+    const scheme = target.match(/^([^/?#]*?):/);
+    return !scheme || /^(https?|mailto)$/i.test(scheme[1]);
   }
 
   function renderInline(text) {
@@ -85,7 +92,9 @@
     s = s.replace(/__([^_]+)__/g, "<strong>$1</strong>");
     s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
     s = s.replace(/_([^_]+)_/g, "<em>$1</em>");
-    s = s.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    // The text is escaped by now, so a link title's quotes read as &quot;.
+    s = s.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+&quot;.*?&quot;)?\)/g, (_, label, target) =>
+      isSafeLinkTarget(target) ? `<a href="${target}" target="_blank" rel="noopener">${label}</a>` : label);
     return s;
   }
 

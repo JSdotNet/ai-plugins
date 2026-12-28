@@ -329,6 +329,13 @@ server's and the `copilot-app` extension's — including that a shell call runni
 node plugins/claude-desktop/mcp/orch-dashboard/dev/insight-category-test.mjs
 ```
 
+`dev/markdown-view-test.mjs` checks that a link in a document cannot inject an attribute or a
+script address, in both copies of the Markdown view:
+
+```bash
+node plugins/claude-desktop/mcp/orch-dashboard/dev/markdown-view-test.mjs
+```
+
 Set `ORCH_DASHBOARD_TOKEN_LIMIT` to override the context window the gauge is a percentage of,
 for a session deliberately capped below its model's window. Left unset, the limit follows the
 model and is raised to match any larger prompt actually observed — a limit below the real
