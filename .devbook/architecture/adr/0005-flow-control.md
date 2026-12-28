@@ -21,7 +21,7 @@ delegation tool.
 - A specialist with no flow control is usable on its own. A person, a flow from any engine,
   or another host can consult it.
 - The engine now lives in `JSdotNet/devbook` (its
-  [plugin boundaries](https://github.com/JSdotNet/devbook/blob/main/.devbook/arc42/adr/plugin-boundaries.md)
+  [plugin boundaries](https://github.com/JSdotNet/devbook/blob/main/.devbook/architecture/adr/0086-plugin-boundaries.md)
   decision: a role plugin holds no flow control). Keeping flow control here would split the
   engine across two marketplaces.
 
