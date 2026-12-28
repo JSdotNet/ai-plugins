@@ -5,8 +5,8 @@ index: root
 related: [".devbook/architecture/09-architecture-decisions.md"]
 ```
 
-One record per concern, each describing the choice that stands today and the history that
-led to it.
+One record per concern, each describing the choice that stands today. The history that led
+to it is a separate file in `history/`.
 
 | Concern | Standing choice |
 | --- | --- |
