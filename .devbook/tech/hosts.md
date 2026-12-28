@@ -21,7 +21,7 @@ This is the plugin contract Claude Code loads.
   hooks, `mcpServers`, and the marketplace in `.claude-plugin/marketplace.json`.
 - **Used for** — every plugin's Claude manifest, and the `SessionStart` command hooks that
   print a sidecar in place of a prompt hook.
-- **Why** — one of the two hosts; `.devbook/arc42/08-crosscutting-concepts.md` records where
+- **Why** — one of the two hosts; `.devbook/architecture/08-crosscutting-concepts.md` records where
   the contracts differ, and `tools/check-assets.mjs` fails when they drift.
 
 ## Copilot CLI plugin API
@@ -37,8 +37,8 @@ This is the plugin contract GitHub Copilot loads.
 - **Contract** — `.github/plugin/plugin.json`, agents with Copilot tool ids, skills, `hooks.json`
   prompt hooks, and `mcpServers`.
 - **Used for** — every plugin's Copilot manifest and the row in `copilot-plugins.md`.
-- **Why** — the second host; one asset file serves both because each ignores keys it does
-  not know.
+- **Why** — the second host. One asset file serves both:
+  [One File, Two Hosts](../architecture/08-crosscutting-concepts.md#one-file-two-hosts).
 
 ## Claude Desktop
 

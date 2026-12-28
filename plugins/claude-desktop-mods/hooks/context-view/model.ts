@@ -2,6 +2,10 @@
 
 import type { ContextViewMdRead, ContextViewReadEvent, ContextViewRule } from '../../types'
 
+/**
+ * Folder names that mark a chapter outside `.devbook/`. Under it any folder counts, `architecture`
+ * included; elsewhere that name is too common to mean devbook's.
+ */
 export const DEVBOOK_FOLDERS = ['arc42', 'domain', 'tech', 'design', 'ai'] as const
 
 /** Roughly four characters per token: the same rule of thumb /context uses for text it does not count. */
@@ -143,7 +147,7 @@ export const devbookPlace = (rel: string, hasMeta: boolean): DevbookPlace | unde
   const isMeta = parts.includes('_meta')
   if (at >= 0) {
     const folder = parts[at + 1] ?? ''
-    return { folder: (DEVBOOK_FOLDERS as readonly string[]).includes(folder) ? folder : folder || '.devbook', isMeta }
+    return { folder: folder || '.devbook', isMeta }
   }
   if (!hasMeta && !isMeta) return undefined
   const known = parts.find(p => (DEVBOOK_FOLDERS as readonly string[]).includes(p))

@@ -21,6 +21,8 @@ import path from "node:path";
 const DEVBOOK_ROOT = ".devbook";
 const FOLDER_PREFIXES = [
     ["domain", "domain"],
+    ["architecture", "architecture"],
+    // The architecture folder's name before devbook renamed it; a repository may still have it.
     ["arc42", "arc42"],
     ["tech", "tech"],
     ["design", "design"],

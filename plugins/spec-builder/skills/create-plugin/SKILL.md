@@ -8,7 +8,7 @@ description: 'Create or refine a plugin package for both hosts — the Copilot a
 Before drafting, read [create-plugin.md](../../resources/create-plugin.md): it owns the
 manifest contract and the rules for both hosts. Why both hosts' files are hand-authored, and
 what the checker compares, is in
-[Crosscutting Concepts](../../../../.devbook/arc42/08-crosscutting-concepts.md), which exists
+[Crosscutting Concepts](../../../../.devbook/architecture/08-crosscutting-concepts.md), which exists
 only in the marketplace's own repository; where it is absent, the contract is the source.
 
 ## Inputs
