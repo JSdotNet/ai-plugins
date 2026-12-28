@@ -14,8 +14,8 @@ Apply [tdr-global.md](../../resources/tdr-global.md) and [prose.md](../../resour
 
 ## Workflow
 
-1. Find the records folder: `.devbook/arc42/tdr/` when it exists, and read that folder's rule;
-   otherwise ask for a path.
+1. Find the records folder: `tdr/` in `.devbook/architecture/` when that exists, else in
+   `.devbook/arc42/`, and read that folder's rule; with neither, ask for a path.
 2. Read the `tdr/` index. If a record already covers the item, update it instead of opening a
    second one.
 3. New item: take the next number, create `tdr/<NNNN>-<slug>.md` in the contract's shape, and

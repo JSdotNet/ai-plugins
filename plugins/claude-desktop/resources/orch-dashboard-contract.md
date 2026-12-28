@@ -109,7 +109,8 @@ dominant destination is established, so the rename is normally a one-time event 
 | Where the run wrote | Prefix |
 | --- | --- |
 | `.devbook/domain/<context>/**` | `domain:<context>` |
-| `.devbook/arc42/**` | `arc42` |
+| `.devbook/architecture/**` | `architecture` |
+| `.devbook/arc42/**`, its name before devbook renamed it | `arc42` |
 | `.devbook/tech/**` | `tech` |
 | `.devbook/design/**` | `design` |
 | `.devbook/ai/**` | `ai` |

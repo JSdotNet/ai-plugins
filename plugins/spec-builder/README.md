@@ -72,7 +72,7 @@ node tools/check-assets.mjs
 ```
 
 Canvas extensions are the one Copilot-only asset type. Full rules:
-[Crosscutting Concepts](../../.devbook/arc42/08-crosscutting-concepts.md).
+[Crosscutting Concepts](../../.devbook/architecture/08-crosscutting-concepts.md).
 
 ## Install
 
