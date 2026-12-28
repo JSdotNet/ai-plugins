@@ -55,8 +55,9 @@ const FLOW_CONTROL_TOOLS = new Set([
     "list_sessions_and_chats", "get_session", "list_projects",
 ]);
 const RUNNER_PLUGINS = new Set([]);
-// The host plugins are built on one host's surface and ship one manifest each.
-const HOST_ONLY = { "claude-desktop": "claude", "claude-desktop-mods": "claude", "copilot-app": "copilot" };
+// A plugin built on one host's surface ships that host's manifest only: name -> "claude" or
+// "copilot". None ships today.
+const HOST_ONLY = {};
 
 const errors = [];
 const notes = [];

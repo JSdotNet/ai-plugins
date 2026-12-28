@@ -28,8 +28,7 @@ type: tool
 
 GitHub Copilot is the second host that loads every plugin, through `.github/plugin/plugin.json`.
 
-- **Used for** — loading and exercising the same assets in the Copilot CLI and app; the
-  `copilot-app` plugin's canvases run only here.
+- **Used for** — loading and exercising the same assets in the Copilot CLI and app.
 - **Why** — the marketplace is authored once for both hosts.
 
 ## Node.js
@@ -56,8 +55,8 @@ version: "7"
 
 `pwsh` is the shell for the scripts that are not checkers.
 
-- **Used for** — `scripts/Build-DesktopExtension.ps1` and the `scripts/*.ps1` that three plugins run
-  from their own root: architecture, domain-design, and fincent. The checkers stay on Node.js.
+- **Used for** — the `scripts/*.ps1` that two plugins run from their own root: architecture and
+  domain-design. The checkers stay on Node.js.
 
 ## GitHub Actions
 

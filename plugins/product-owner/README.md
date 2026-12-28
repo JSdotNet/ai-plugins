@@ -22,13 +22,11 @@ Installable GitHub Copilot CLI plugin for product backlog authoring. Write epics
 - Backlog artifacts use the `.wip/work/<module>/` convention with `epic-`, `story-`, and `bug-` file prefixes.
 - Keep responsibilities separated:
   - Use `product-owner` for writing and refining backlog content.
-  - Use `jira` plugin for Jira sync operations and field mapping (optional).
   - Use `github` plugin for GitHub issue sync operations (optional).
 
 ## Optional Integrations
 
 - Naming `architecture:architect` for architecture work is optional and requires the `architecture` plugin to be installed. The agent holds no flow control: sequencing, approval, and delegation belong to whatever consults it.
-- Jira sync requires the `jira` plugin to be installed (`copilot plugin install JSdotNet/ai-plugins:plugins/jira`).
 - GitHub issue sync requires the `github` plugin to be installed (`copilot plugin install JSdotNet/ai-plugins:plugins/github`).
 
 ## Resources

@@ -21,8 +21,8 @@ generates one from the other; `node tools/check-assets.mjs` fails on any disagre
   and a successor in another marketplace under `dependencies` as `{ name, marketplace }`.
 - The root `.claude-plugin/marketplace.json` lists every plugin that has a Claude manifest —
   `name`, `source` (`./plugins/<name>`), `description`, `version` — or Claude Code will not
-  offer it. `copilot-app` ships no Claude manifest and `claude-desktop` no Copilot one; every
-  other plugin ships both.
+  offer it. Every plugin ships both manifests, unless `HOST_ONLY` in `tools/check-assets.mjs`
+  names it as built for one host.
 
 A version lives in four places — both manifests, the marketplace entry, and the
 `copilot-plugins.md` row — and all four agree. `node tools/bump-version.mjs <plugin>

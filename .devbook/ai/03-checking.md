@@ -53,7 +53,7 @@ date: 2026-09-26
 catches a manifest Claude Code would refuse to load.
 
 - **Used for** — nothing routine in this repository. `.agents/rules/hooks.md` asks for it after a
-  function-hook module changes, and the `claude-desktop-mods` and `spec-builder` READMEs list
+  function-hook module changes, and the `spec-builder` README lists
   the command. The sibling `JSdotNet/devbook` repository runs it beside its own checks.
 - **Adopted by** — nobody here; no workflow runs it.
 - **Evidence** — none yet.

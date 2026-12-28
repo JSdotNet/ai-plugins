@@ -62,11 +62,8 @@ Differences that remain:
 ```meta
 ```
 
-`copilot-app` is built on the Copilot canvas extension API and `claude-desktop` on MCP Apps.
-Neither surface can be translated to the other, so each ships its own host's manifest only, and
-the checker knows both by name. "Claude-only" is intent, not enforcement. Copilot would load
-`claude-desktop` from its Claude manifest if pointed at it, which is why its root `hooks.json`
-is a guard saying so. The blocks are in [chapter 5](05-building-block-view.md#host-plugins).
+A plugin built on a surface only one host has, such as a Copilot canvas, ships that host's
+manifest only, and `HOST_ONLY` in the checker names it. None ships today.
 
 ## Tool Map
 
@@ -196,5 +193,4 @@ Which file each host reads is load-bearing:
 | `plugins/<name>/hooks/hooks.json` | loaded | loaded **only when the root file is absent** |
 
 Every plugin with a `hooks/` folder therefore keeps a root `hooks.json`, or Copilot would run
-the Claude hooks, because it parses their shape fine. The same split targets one host on purpose:
-`claude-desktop`'s root file reaches Copilot only.
+the Claude hooks, because it parses their shape fine.

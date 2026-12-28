@@ -11,7 +11,6 @@
 | devbook | The `.devbook/` folder convention and its check, from `JSdotNet/devbook`. |
 | Flow control | Sequencing stages, holding a gate, spawning a session, or delegating. Specialists hold none. |
 | Host | A program that loads a plugin: GitHub Copilot, or Claude Code with Claude Desktop. |
-| Host plugin | A plugin built on one host's rendering surface, shipping only that host's manifest: `claude-desktop`, `claude-desktop-mods`, `copilot-app`. |
 | Marketplace | `jsdotnet-ai-plugins`, the set of plugins listed in `.claude-plugin/marketplace.json`. Each plugin is installed from it separately. |
 | Role | A seat a flow consults, such as `architecture`, `docs`, `ux`; `phases` maps assign its agent. |
 | Rule | `.agents/rules/<topic>.md`, applied when a host reads a file that matches its `paths`. |
@@ -19,5 +18,5 @@
 | Skill | A `skills/<name>/SKILL.md` procedure, invoked by name or matched from its description. |
 | Specialist | A plugin that fills a role, holds no flow control, and can be used alone. |
 | Tool map | `tools/tool-map.json`, which translates each Copilot tool id to the Claude names derived from it. |
-| Tracker | A plugin that syncs work with an external issue system: `github`, `jira`. |
+| Tracker | A plugin that syncs work with an external issue system: `github`. |
 | Wrapper | A per-host file that carries only the glob of a rule: `.claude/rules/<topic>.md` or `.github/instructions/<topic>.instructions.md`. |

@@ -25,10 +25,6 @@ tools:
   - 'WebSearch'
   - 'Skill'
 handoffs:
-  - label: Sync To Jira
-    agent: jira
-    prompt: Create or update the Jira issue from the approved backlog artifact above using the correct field mapping.
-    send: false
   - label: Architecture Planning
     agent: architect
     prompt: Review the backlog artifact above and produce an architecture-focused plan for the relevant constraints and implementation shape.
@@ -47,9 +43,6 @@ This agent is intentionally scoped to backlog artifacts only:
 
 If a request involves creating or editing files under `.github/agents/**/*.md` or
 `.github/instructions/**/*.md`, name the `spec-builder` agent as the place it belongs.
-
-If a request involves Jira issue creation, Jira updates, or Jira field mapping execution,
-name the `jira` plugin's skills as the place it belongs.
 
 If a request involves GitHub issue creation, GitHub issue updates, or GitHub issue field mapping execution,
 use the `create-github-issue` or `update-github-issue` skills from the `github` plugin when installed.
@@ -131,7 +124,6 @@ use the `create-github-issue` or `update-github-issue` skills from the `github` 
 ## Handoffs
 - `spec-builder:spec-builder` — any request to create or change `.github/agents/**/*.md` or `.github/instructions/**/*.md`.
 - `architecture:architect` — architecture definition, system decomposition, or arc42 ownership.
-- `jira` plugin skills (`create-jira-ticket`, `update-jira-ticket`) — creating or updating Jira issues from backlog artifacts.
 - `github` plugin skills (`create-github-issue`, `update-github-issue`) — GitHub issue sync.
 
 Name the target and the reason, then continue in scope. This agent holds no approval gate and

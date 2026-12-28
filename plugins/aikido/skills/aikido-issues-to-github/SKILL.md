@@ -40,6 +40,3 @@ exactly, and leave it in place on every issue.
    `--body-file`), the labels `security`, `aikido`, `severity:<level>`, any requested label,
    and the optional assignee. Record each issue number against its Aikido ID.
 6. **Summarize** in the issue sync summary table of the templates file.
-
-For Jira, create each ticket with `jira:create-jira-ticket` instead, keeping the same field
-mapping; without the `jira` plugin, GitHub is the only target.

@@ -29,9 +29,6 @@ events (`sessionStart`, `preToolUse`) and `type: prompt` entries. Claude reads
   decide; a plugin built for one host says so in the other host's hook and stops.
 - Every plugin with a `hooks/` folder also has a root `hooks.json`: Copilot falls back to
   `hooks/hooks.json` only when the root file is absent, and would run the Claude commands.
-- `claude-desktop` is the exception: Claude-native, its `hooks/hooks.json` carries command
-  hooks that read event payloads (telemetry), which have no Copilot counterpart, and its root
-  `hooks.json` reaches Copilot alone to say the plugin is Claude-only.
 - A Claude function-hook module is a `.ts` file `hooks/hooks.json` names under `modules`,
   beside its command hooks; Copilot never reads that file, so a module is Claude-only by
   construction and needs no twin. Its `$.state` contract is `types/index.d.ts`, named as

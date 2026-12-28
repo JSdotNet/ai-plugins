@@ -5,17 +5,17 @@ rating: adopted
 ```
 
 > This graph records the technologies this marketplace is built, carried, and checked with. It ships no
-> runtime of its own: every plugin is Markdown and JSON loaded by two hosts, plus one MCP
-> server and three canvases. What a specialist targets, such as Aspire, Playwright, Aikido, or
-> Jira, is the consuming repository's stack and is not recorded here. The exceptions are the
-> MCP servers this repository's own manifests declare and the Aspire and Playwright CLIs its skills run.
+> runtime of its own: every plugin is Markdown and JSON loaded by two hosts. What a specialist
+> targets, such as Aspire, Playwright, or Aikido, is the consuming repository's stack and is not
+> recorded here. The exceptions are the MCP servers this repository's own manifests declare and
+> the Aspire and Playwright CLIs its skills run.
 
 ## Layers
 
 | File | Covers |
 | --- | --- |
 | [shared.md](shared.md) | Asset formats, tool server protocols, the declared MCP servers, and the Aspire and Playwright CLIs |
-| [hosts.md](hosts.md) | Both hosts' plugin contracts, the host plugins' two apps, and Claude Code function hooks |
+| [hosts.md](hosts.md) | Both hosts' plugin contracts, the Claude Desktop app, the Copilot app extension SDK, and Claude Code function hooks |
 | [tooling.md](tooling.md) | Authoring and loading agents, runtime and shell, CI, and plugins and apps carrying a change |
 
 ## Graph
@@ -63,8 +63,7 @@ graph LR
     copilot-api --> copilot
     copilot-api --> markdown
     copilot-api --> mcp
-    claude-desktop --> mcp-apps
-    claude-desktop --> node
+    claude-desktop --> claude-code
     copilot-sdk --> copilot
     copilot-sdk --> node
     claude-hooks --> claude-code
@@ -87,5 +86,4 @@ To add a technology:
 3. Run `node .devbook/_tools/devbook-meta/build.mjs --scope tech --check`.
 
 Package facts come from the inventory scripts under `.devbook/_tools/devbook-tech/`. This
-repository has no .NET projects and three `package.json` files, and only the canvases carry a
-dependency.
+repository has no .NET projects and no `package.json` files.

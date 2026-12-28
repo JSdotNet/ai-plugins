@@ -9,7 +9,7 @@
       "name": "aikido",
       "source": "./plugins/aikido",
       "description": "Copilot plugin for Aikido Security — scan code for vulnerabilities and secrets, triage findings, fix security issues, and sync to GitHub Issues using the Aikido MCP server.",
-      "version": "0.2.2"
+      "version": "0.2.3"
     },
     {
       "name": "architecture",
@@ -18,22 +18,10 @@
       "version": "0.9.2"
     },
     {
-      "name": "claude-desktop",
-      "source": "./plugins/claude-desktop",
-      "description": "Claude Code host plugin: the start, session-handoff, and create-pull-request skills plus the orch-dashboard MCP server that renders a run dashboard, Mermaid diagrams, and Markdown documents inline. The orchestration lane it used to ship continues as delivery@jsdotnet.",
-      "version": "0.15.1"
-    },
-    {
-      "name": "claude-desktop-mods",
-      "source": "./plugins/claude-desktop-mods",
-      "description": "Claude Code mods for the Code tab and terminal: /handoff-to asks for a Markdown brief a session in another repository can act on, and a band copies any brief a reply holds or shows it in a pane; /context-view opens a pane showing what fills the session context (window, instructions loaded, Markdown read, a devbook lens) with a ctx status line entry; an account bar above the prompt shows the signed-in account and the weekly usage limit, so parallel instances are told apart. Writes nothing to disk. Claude-only.",
-      "version": "0.3.3"
-    },
-    {
       "name": "csharp-coding",
       "source": "./plugins/csharp-coding",
       "description": "C# .NET implementation through the `coding` agent: test-driven development, refactoring, code review and optimization, NuGet management, Aspire wiring, OpenTelemetry, and Azure SDK patterns. Fills the `implement` and `verify` services a flow runs its code stages through, and is usable on its own. Holds no flow control: sequencing, approval, and delegation belong to whatever consults it.",
-      "version": "0.5.1"
+      "version": "0.5.2"
     },
     {
       "name": "documentation",
@@ -48,28 +36,16 @@
       "version": "0.5.1"
     },
     {
-      "name": "fincent",
-      "source": "./plugins/fincent",
-      "description": "Copilot plugin for Fincent project story review, dev, domain alignment, story point estimation, PR review, PR remark resolution, sprint reporting, and demo presentation workflows.",
-      "version": "0.4.3"
-    },
-    {
       "name": "github",
       "source": "./plugins/github",
       "description": "Copilot plugin for GitHub platform workflows — issue sync, pull requests, GitHub Actions CI/CD, and Dependabot configuration.",
       "version": "0.2.2"
     },
     {
-      "name": "jira",
-      "source": "./plugins/jira",
-      "description": "Copilot plugin for Jira issue synchronization workflows. Creates and updates Jira issues from approved Markdown backlog artifacts.",
-      "version": "0.2.2"
-    },
-    {
       "name": "product-owner",
       "source": "./plugins/product-owner",
       "description": "Copilot plugin for product backlog authoring — epics, stories, and bugs as Markdown artifacts.",
-      "version": "0.3.5"
+      "version": "0.3.6"
     },
     {
       "name": "qa",
@@ -100,12 +76,6 @@
       "source": "./plugins/ux-design",
       "description": "UX design through the `ux-designer` agent: wireframes, user flows, design guidelines, and UI reviews, as SVG or Mermaid artifacts and structured Markdown. Fills the `ux` role a flow consults, and is usable on its own. Holds no flow control: sequencing, approval, and delegation belong to whatever consults it.",
       "version": "0.4.5"
-    },
-    {
-      "name": "wip-convention",
-      "source": "./plugins/wip-convention",
-      "description": "Encapsulates the .wip folder convention for storing work-in-progress artifacts. Provides skills and instructions to align agents with the .wip workflow.",
-      "version": "0.4.1"
     }
   ]
 }

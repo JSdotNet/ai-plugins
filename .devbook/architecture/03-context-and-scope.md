@@ -15,10 +15,10 @@ person or a flow consults what it loaded.
 related: [".devbook/tech/hosts.md#copilot-cli-plugin-api", ".devbook/tech/hosts.md#claude-code-plugin-api"]
 ```
 
-| Host | Reads | Only it has |
-| --- | --- | --- |
-| GitHub Copilot (CLI and app) | `.github/plugin/plugin.json`, root `hooks.json`, agents by their Copilot tool ids | canvas extensions, which `copilot-app` builds on |
-| Claude Code, and Claude Desktop through it | `.claude-plugin/plugin.json`, `hooks/hooks.json`, agents by their Claude tool names, `.claude-plugin/marketplace.json` | MCP Apps and `.mcpb` extensions, which `claude-desktop` builds on |
+| Host | Reads |
+| --- | --- |
+| GitHub Copilot (CLI and app) | `.github/plugin/plugin.json`, root `hooks.json`, agents by their Copilot tool ids |
+| Claude Code, and Claude Desktop through it | `.claude-plugin/plugin.json`, `hooks/hooks.json`, agents by their Claude tool names, `.claude-plugin/marketplace.json` |
 
 Both read the same agents, skills, and contracts. How one file satisfies both is in
 [08 — One File, Two Hosts](08-crosscutting-concepts.md#one-file-two-hosts).

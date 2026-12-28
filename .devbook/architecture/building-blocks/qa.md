@@ -132,4 +132,3 @@ A local run goes `aspire-run` → monitoring → `playwright-validation`.
 | --- | --- |
 | A delivery flow's validation stage | Invokes `qa` as a delegate with resolved run context and QA depth; owns the user turn |
 | `react-coding` | Its `frontend` agent names `qa` for runtime validation |
-| `claude-desktop`, `copilot-app` dashboards | Render a `qa` stage's per-scenario results and serve its evidence paths from the caller's worktree |
