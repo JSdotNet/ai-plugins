@@ -70,7 +70,7 @@ GitHub Actions runs CI for this repository.
 
 - **Used for** — three workflows:
   - `check-assets.yml` runs on a pull request that touches a plugin, a tool, or a rule, and on
-    every push to `main`.
+    every push to `main`. It also runs the Claude Code validator and the plugin tests.
   - `devbook-meta.yml` runs on a devbook change.
   - `auto-merge.yml` merges a pull request that is not a draft once every other check on its
     head commit is green, and deletes its head branch.

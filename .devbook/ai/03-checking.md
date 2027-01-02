@@ -42,23 +42,24 @@ It writes nothing.
 ## claude plugin validate
 
 ```meta
-rating: candidate
+rating: trial
 type: practice
 stage: [verify]
-depends-on: [".devbook/tech/tooling.md#claude-code"]
-date: 2026-09-26
+depends-on: [".devbook/tech/tooling.md#claude-code", ".devbook/tech/tooling.md#github-actions"]
+date: 2027-01-02
 ```
 
-`claude plugin validate --strict` runs over the marketplace and every plugin manifest, and
-catches a manifest Claude Code would refuse to load.
+`claude plugin validate` runs over the marketplace and every plugin manifest, and catches a
+manifest Claude Code would refuse to load. `claude plugin test` runs beside it, over each plugin
+that has tests.
 
-- **Used for** — nothing routine in this repository. `.agents/rules/hooks.md` asks for it after a
-  function-hook module changes, and the `spec-builder` README lists
-  the command. The sibling `JSdotNet/devbook` repository runs it beside its own checks.
-- **Adopted by** — nobody here; no workflow runs it.
-- **Evidence** — none yet.
-- **Moves up when** — it has run over this marketplace and its result has been compared with
-  `check-assets.mjs`.
+- **Used for** — `check-assets.yml` runs both commands after the checker, and
+  `.agents/rules/hooks.md` asks for them after a function-hook module changes.
+- **Adopted by** — `check-assets.yml`, since 2027-01-02.
+- **Evidence** — on 2026-12-28 a session ran both by hand and found two reserved plugin names and
+  two failing tests that `check-assets.mjs` had passed.
+- **Moves up when** — the marketplace also passes with `--strict`, which still warns about a
+  missing marketplace description and a missing `documentation` author.
 - **Limits** — Claude Code only; Copilot has no equivalent, which is why `check-assets.mjs`
   exists.
 
