@@ -42,7 +42,7 @@ graph LR
     gate["check-assets Gate · adopted"]:::adopted
     devbook["Devbook Check · trial"]:::trial
     flows["Flow Skills · trial"]:::trial
-    validate["claude plugin validate · candidate"]:::candidate
+    validate["claude plugin validate · trial"]:::trial
     skill["pr-jsdotnet Skill · adopted"]:::adopted
     bump["Nightly Version Bump · retired"]:::retired
     routines["Scheduled Routines · trial"]:::trial

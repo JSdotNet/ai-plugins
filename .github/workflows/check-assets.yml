@@ -7,6 +7,9 @@ name: Check Assets
 # a Claude sessionStart hook that is not a command hook, or a sidecar that no longer says
 # what the Copilot prompt says; a repository rule whose wrappers drifted; a plugin that grew
 # an instructions/ folder.
+#
+# The Claude Code CLI then checks what only the host knows: a manifest it refuses, such as a
+# reserved plugin name, and the tests of every plugin that ships a function-hook module.
 
 on:
   pull_request:
@@ -44,3 +47,27 @@ jobs:
 
       - name: Check assets
         run: node tools/check-assets.mjs
+
+      # Unpinned on purpose: the validator is here for the host's current manifest schema. A CLI
+      # release can therefore turn this red without a change in this repository.
+      - name: Install the Claude Code CLI
+        run: npm install --global --no-fund --no-audit @anthropic-ai/claude-code
+
+      # Neither command needs an API key. Every plugin is reported before the step fails.
+      - name: Validate the marketplace and every plugin manifest
+        run: |
+          status=0
+          claude plugin validate . || status=1
+          for plugin in plugins/*/; do
+            claude plugin validate "$plugin" || status=1
+          done
+          exit $status
+
+      - name: Run the plugin tests
+        run: |
+          shopt -s nullglob
+          status=0
+          for tests in plugins/*/tests/; do
+            claude plugin test "${tests%tests/}" || status=1
+          done
+          exit $status

@@ -42,7 +42,8 @@ the Copilot prompt says; on a repository rule whose wrappers drifted; and on a p
 grew an `instructions/` folder, and it reports body budgets. The devbook check fails on a
 `meta` block or a chapter reference that does not resolve.
 `.github/workflows/check-assets.yml` and `.github/workflows/devbook-meta.yml` run them on
-pull requests.
+pull requests; the first also runs `claude plugin validate` over every plugin, and
+`claude plugin test` where one has tests.
 
 ## Committing
 
